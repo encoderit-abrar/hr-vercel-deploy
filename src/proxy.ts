@@ -5,7 +5,7 @@ const ADMIN_SUBDOMAIN = "admin";
 
 const APP_ENV = process.env.APP_ENV || "development";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const hostname = request.headers.get("host") || "";
 
   // Remove port
