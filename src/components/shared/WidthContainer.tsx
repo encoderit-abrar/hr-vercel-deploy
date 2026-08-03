@@ -11,7 +11,7 @@ export default function WidthContainer({
 }: PropsWithChildren<PageContainerProps>) {
   return (
     <div
-      className={cn("w-full px-4 lg:px-0 lg:max-w-[1180px] mx-auto", className)}
+      className={cn("w-full px-4 xl:px-0 lg:max-w-[1180px] mx-auto", className)}
     >
       {children}
     </div>

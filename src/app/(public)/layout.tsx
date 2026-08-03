@@ -1,12 +1,13 @@
-import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
+import "lenis/dist/lenis.css";
+import { ReactLenis } from "lenis/react";
+import ConditionalChrome from "./components/ConditionalChrome";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      {children}
-      <Footer />
-    </main>
+    <ReactLenis root options={{ autoRaf: true }}>
+      <main className="min-h-screen">
+        <ConditionalChrome>{children}</ConditionalChrome>
+      </main>
+    </ReactLenis>
   );
 }

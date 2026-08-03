@@ -1,10 +1,12 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+
 <!-- END:nextjs-agent-rules -->
 
-# Project Architecture & Directory Structure
+## Project Architecture & Directory Structure
 
 ```text
 hr-care-platform/
@@ -100,3 +102,8 @@ hr-care-platform/
 └── tsconfig.json
 ```
 
+## Working Guidelines
+
+1. **Any UI change must include responsiveness.** If a task adds or modifies UI, implement it responsively (down to a 360px viewport minimum) as part of that same change — don't treat responsiveness as a separate follow-up task unless the user explicitly says so.
+2. **New UI should ship with basic animation.** When creating new UI (sections, components, menus, etc.), include tasteful, minimal motion by default — e.g. hover/transition states, enter/exit transitions for things like dropdowns or mobile menus. Keep it subtle; don't over-animate.
+3. **Stay in scope.** Do not change anything outside the context of the assigned task. If a fix requires touching a shared component, prefer the narrowest change that doesn't alter behavior for other callers (e.g. add a prop/variant rather than editing a shared default that other pages rely on).
