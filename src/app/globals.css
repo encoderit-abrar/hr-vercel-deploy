@@ -80,6 +80,34 @@
   --color-teal-bright: var(--teal-bright);
   --color-success-strong: var(--success-strong);
   --color-warning-strong: var(--warning-strong);
+
+  /* Admin panel accents (status, priority, plan tags) */
+  --color-status-open: var(--status-open);
+  --color-status-suspended: var(--status-suspended);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-high: var(--priority-high);
+  --color-action-danger-strong: var(--action-danger-strong);
+  --color-alert-icon: var(--alert-icon);
+  --color-tag-enterprise: var(--tag-enterprise);
+  --color-tag-enterprise-bg: var(--tag-enterprise-bg);
+  --color-tag-plan-builder: var(--tag-plan-builder);
+  --color-tag-plan-builder-bg: var(--tag-plan-builder-bg);
+  --color-avatar-purple: var(--avatar-purple);
+  --color-avatar-purple-bg: var(--avatar-purple-bg);
+  --color-accent-violet: var(--accent-violet);
+  --color-link-strong: var(--link-strong);
+  --color-accent-blue: var(--accent-blue);
+  --color-select-caret: var(--select-caret);
+
+  /* Categorical palette (avatar initials, chart/legend swatches) */
+  --color-avatar-amber: var(--avatar-amber);
+  --color-avatar-orange: var(--avatar-orange);
+  --color-avatar-red: var(--avatar-red);
+  --color-avatar-rose: var(--avatar-rose);
+  --color-avatar-blue: var(--avatar-blue);
+  --color-avatar-indigo: var(--avatar-indigo);
+  --color-avatar-teal: var(--avatar-teal);
+  --color-avatar-green: var(--avatar-green);
 }
 
 :root {
@@ -141,6 +169,34 @@
   --sidebar-accent-foreground: #1e3a5f;
   --sidebar-border: #eeeeee;
   --sidebar-ring: #4d7fa8;
+
+  /* Admin panel accents (status, priority, plan tags) */
+  --status-open: #2e9e7b;
+  --status-suspended: #c13b3b;
+  --priority-medium: #c98a2b;
+  --priority-high: #e4572e;
+  --action-danger-strong: #d06b29;
+  --alert-icon: #f16161;
+  --tag-enterprise: #6b4fc0;
+  --tag-enterprise-bg: #efeafb;
+  --tag-plan-builder: #5b6bb4;
+  --tag-plan-builder-bg: #eef2ff;
+  --avatar-purple: #7a4ba5;
+  --avatar-purple-bg: #f3eef8;
+  --accent-violet: #7c5cd6;
+  --link-strong: #3b5ba5;
+  --accent-blue: #2563eb;
+  --select-caret: #32668b;
+
+  /* Categorical palette (avatar initials, chart/legend swatches) */
+  --avatar-amber: #c9821f;
+  --avatar-orange: #c05621;
+  --avatar-red: #c0392b;
+  --avatar-rose: #c6485c;
+  --avatar-blue: #2a5da6;
+  --avatar-indigo: #6a4bc7;
+  --avatar-teal: #5fd3cc;
+  --avatar-green: #2f8f5b;
 }
 
 .dark {
@@ -201,6 +257,34 @@
   --sidebar-accent-foreground: #f3f4f6;
   --sidebar-border: #263346;
   --sidebar-ring: #60a5fa;
+
+  /* Admin panel accents (status, priority, plan tags) */
+  --status-open: #4fc79a;
+  --status-suspended: #e8605c;
+  --priority-medium: #d9a244;
+  --priority-high: #f0805a;
+  --action-danger-strong: #e8934f;
+  --alert-icon: #f58a8a;
+  --tag-enterprise: #9b85e0;
+  --tag-enterprise-bg: #241c3b;
+  --tag-plan-builder: #8b9ad9;
+  --tag-plan-builder-bg: #1e2340;
+  --avatar-purple: #a87bcb;
+  --avatar-purple-bg: #2a2138;
+  --accent-violet: #a594e8;
+  --link-strong: #6f93d6;
+  --accent-blue: #5b8def;
+  --select-caret: #6b9bc2;
+
+  /* Categorical palette (avatar initials, chart/legend swatches) */
+  --avatar-amber: #e0a94d;
+  --avatar-orange: #e07a4a;
+  --avatar-red: #e0645a;
+  --avatar-rose: #e0748a;
+  --avatar-blue: #5b8fd9;
+  --avatar-indigo: #9b85e0;
+  --avatar-teal: #7fe8e0;
+  --avatar-green: #4fb97d;
 }
 
 @layer base {

@@ -1,0 +1,99 @@
+"use client";
+
+import BellIcon from "@/components/icons/BellIcon";
+import MoonIcon from "@/components/icons/MoonIcon";
+import SearchIcon from "@/components/icons/SearchIcon";
+import SidebarToggleIcon from "@/components/icons/SidebarToggleIcon";
+import NotificationsPopover from "@/components/shared/NotificationsPopover";
+import { useSidebarCollapse } from "@/components/shared/SidebarCollapseProvider";
+import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+
+export default function Navbar() {
+  const { toggleCollapsed } = useSidebarCollapse();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!notificationsOpen) return;
+
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(event.target as Node)
+      ) {
+        setNotificationsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [notificationsOpen]);
+
+  return (
+    <header className="flex items-center justify-between gap-5 lg:rounded-t-[10px] border-b border-border bg-white px-6 py-2.5">
+      <div className="flex flex-1 items-center gap-5">
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-label="Toggle sidebar"
+          className="hidden size-5 shrink-0 cursor-pointer items-center justify-center text-primary-navy-dark transition-colors hover:text-primary lg:flex"
+        >
+          <SidebarToggleIcon size={20} />
+        </button>
+
+        <div className="relative w-full lg:max-w-[420px]">
+          <SearchIcon
+            size={13.5}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-info"
+          />
+          <input
+            type="text"
+            placeholder="Search..."
+            disabled
+            className="w-full rounded-[6px] border border-border bg-white py-1.5 pl-10 pr-12 text-sm text-[#6B7280] placeholder:text-[#6B7280] focus:outline-none disabled:cursor-not-allowed"
+          />
+          <span className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center rounded border border-[#DCDCE0] bg-border px-1.5 py-0.5 font-mono text-[10px] text-info">
+            ⌘K
+          </span>
+        </div>
+      </div>
+
+      <div className="fixed right-4 top-4 z-30 flex shrink-0 items-center gap-3 lg:static lg:z-auto lg:gap-[30px]">
+        <button
+          type="button"
+          aria-label="Toggle theme"
+          className="flex size-[18px] cursor-pointer items-center justify-center text-info transition-colors hover:text-primary"
+        >
+          <MoonIcon size={18} />
+        </button>
+
+        <div ref={notificationsRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setNotificationsOpen((prev) => !prev)}
+            aria-label="Notifications"
+            className="relative flex size-[18px] cursor-pointer items-center justify-center text-info transition-colors hover:text-primary"
+          >
+            <BellIcon size={18} />
+            <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-critical" />
+          </button>
+
+          {notificationsOpen && (
+            <NotificationsPopover className="animate-in fade-in slide-in-from-top-2 fixed inset-x-4 top-16 z-50 w-auto duration-150 lg:absolute lg:inset-x-auto lg:right-0 lg:top-[calc(100%+12px)] lg:w-[380px]" />
+          )}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Open profile menu"
+          className={cn(
+            "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-[#F4F4F5] transition-colors hover:bg-muted",
+          )}
+        >
+          <span className="text-xs font-semibold text-secondary">Ac</span>
+        </button>
+      </div>
+    </header>
+  );
+}

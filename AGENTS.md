@@ -52,6 +52,9 @@ hr-care-platform/
 │   │   │       ├── tenants/page.tsx       # /admin/tenants
 │   │   │       ├── subscriptions/page.tsx # /admin/subscriptions
 │   │   │       ├── billing/page.tsx       # /admin/billing
+│   │   │       ├── roles/page.tsx         # /admin/roles
+│   │   │       ├── compliance/page.tsx    # /admin/compliance
+│   │   │       ├── support/page.tsx       # /admin/support
 │   │   │       ├── reports/page.tsx       # /admin/reports
 │   │   │       └── settings/page.tsx      # /admin/settings
 │   │   │
@@ -66,15 +69,22 @@ hr-care-platform/
 │   │       ├── types/             # Organizational folder (no routes)
 │   │       └── dashboard/
 │   │           ├── page.tsx               # /dashboard
+│   │           ├── residences/page.tsx    # /dashboard/residences
 │   │           ├── staff/page.tsx         # /dashboard/staff
 │   │           ├── clients/page.tsx       # /dashboard/clients
 │   │           ├── scheduling/page.tsx    # /dashboard/scheduling
+│   │           ├── attendance/page.tsx    # /dashboard/attendance
+│   │           ├── daily-logs/page.tsx    # /dashboard/daily-logs
 │   │           ├── incidents/page.tsx     # /dashboard/incidents
 │   │           ├── medication/page.tsx    # /dashboard/medication
 │   │           ├── communication/page.tsx # /dashboard/communication
 │   │           ├── compliance/page.tsx    # /dashboard/compliance
 │   │           ├── training/page.tsx      # /dashboard/training
 │   │           ├── inventory/page.tsx     # /dashboard/inventory
+│   │           ├── users/page.tsx         # /dashboard/users
+│   │           ├── reports/page.tsx       # /dashboard/reports
+│   │           ├── documents/page.tsx     # /dashboard/documents
+│   │           ├── appointments/page.tsx  # /dashboard/appointments
 │   │           ├── finance/page.tsx       # /dashboard/finance
 │   │           └── settings/page.tsx      # /dashboard/settings
 │   │
@@ -107,3 +117,4 @@ hr-care-platform/
 1. **Any UI change must include responsiveness.** If a task adds or modifies UI, implement it responsively (down to a 360px viewport minimum) as part of that same change — don't treat responsiveness as a separate follow-up task unless the user explicitly says so.
 2. **New UI should ship with basic animation.** When creating new UI (sections, components, menus, etc.), include tasteful, minimal motion by default — e.g. hover/transition states, enter/exit transitions for things like dropdowns or mobile menus. Keep it subtle; don't over-animate.
 3. **Stay in scope.** Do not change anything outside the context of the assigned task. If a fix requires touching a shared component, prefer the narrowest change that doesn't alter behavior for other callers (e.g. add a prop/variant rather than editing a shared default that other pages rely on).
+4. **Admin/tenant panel Figma files are desktop-only.** The Figma designs for the `(admin)` and `(tenant)` route groups only cover the desktop viewport — there is no mobile/tablet design to follow. The desktop (`lg:`) layout must match Figma exactly and must never be altered to accommodate smaller screens. Responsiveness below `lg:` (down to 360px, per guideline 1) should be designed reasonably by you — common patterns are a collapsible/drawer sidebar, stacked cards instead of tables, etc. — without changing what desktop looks like.
