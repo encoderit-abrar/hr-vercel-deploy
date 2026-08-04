@@ -6,6 +6,10 @@ import IconBox from "@/components/shared/IconBox";
 import PageHeading from "@/components/shared/PageHeading";
 import StatCard, { StatLabel } from "@/components/shared/StatCard";
 import TrendIndicator from "@/components/shared/TrendIndicator";
+import RecentOrganizationsCard from "./components/RecentOrganizationsCard";
+import SubscriptionPlanDistributionCard from "./components/SubscriptionPlanDistributionCard";
+import SystemHealthCard from "./components/SystemHealthCard";
+import TenantGrowthChart from "./components/TenantGrowthChart";
 
 const STAT_CARDS = [
   {
@@ -82,6 +86,20 @@ export default function SuperAdminDashboardPage() {
             }
           />
         ))}
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-[15px] lg:flex-row">
+        <div className="min-w-0 lg:flex-1">
+          <TenantGrowthChart />
+        </div>
+        <SystemHealthCard />
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-[15px] lg:flex-row">
+        <div className="w-full min-w-0 lg:flex-1">
+          <RecentOrganizationsCard />
+        </div>
+        <SubscriptionPlanDistributionCard />
       </div>
     </div>
   );

@@ -7,12 +7,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <ReactQueryProvider>
       <SidebarCollapseProvider>
-        <div className="flex bg-[#F4F4F6] font-outfit lg:min-h-dvh">
+        <div className="flex h-dvh overflow-hidden bg-[#F4F4F6] font-outfit">
           <TenantSidebar />
-          <div className="flex min-h-dvh w-full flex-1 flex-col pt-16 lg:p-[10px] lg:pt-[10px]">
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:rounded-[10px] border border-c-eee">
+          <div className="flex h-dvh min-w-0 w-full flex-1 flex-col pt-16 lg:p-[10px] lg:pt-[10px]">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:rounded-[10px] border border-c-eee">
               <Navbar />
-              <main className="min-h-0 flex-1 overflow-auto bg-[#FBFBFB]">
+              <main className="min-h-0 min-w-0 flex-1 overflow-auto bg-[#FBFBFB]">
                 {children}
               </main>
             </div>

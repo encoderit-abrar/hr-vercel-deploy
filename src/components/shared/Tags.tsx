@@ -11,14 +11,22 @@ type TagVariant =
 
 type TagSize = "sm" | "md";
 
+type TagShape = "pill" | "rounded";
+
 interface TagProps {
   children: ReactNode;
   variant?: TagVariant;
   size?: TagSize;
+  shape?: TagShape;
   icon?: ReactNode;
   dot?: boolean;
   className?: string;
 }
+
+const shapes: Record<TagShape, string> = {
+  pill: "rounded-full",
+  rounded: "rounded-[6px]",
+};
 
 const variants = {
   success: "bg-[#E7F4F4] text-[#0E7C7B]",
@@ -38,6 +46,7 @@ export default function Tags({
   children,
   variant = "neutral",
   size = "sm",
+  shape = "pill",
   icon,
   dot = false,
   className,
@@ -45,7 +54,8 @@ export default function Tags({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full font-bold",
+        "inline-flex items-center gap-1.5 font-bold",
+        shapes[shape],
         variants[variant],
         sizes[size],
         className,

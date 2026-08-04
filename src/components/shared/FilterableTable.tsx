@@ -1,0 +1,307 @@
+"use client";
+
+import Card from "@/components/shared/Card";
+import TablePagination from "@/components/shared/TablePagination";
+import TableToolbar from "@/components/shared/TableToolbar";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
+import {
+  ColumnDef,
+  PaginationState,
+  SortingState,
+  flexRender,
+  getCoreRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import { ReactNode, useState } from "react";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyColumnDef<TData> = ColumnDef<TData, any>;
+
+type HeaderVariant = "tinted" | "plain";
+
+const HEADER_ROW_STYLES: Record<HeaderVariant, string> = {
+  tinted: "bg-table-header-bg border-table-header-border hover:bg-table-header-bg",
+  plain: "bg-white border-b-2 border-c-eee hover:bg-white",
+};
+
+const HEADER_TEXT_STYLES: Record<HeaderVariant, string> = {
+  tinted: "text-table-header-foreground",
+  plain: "text-primary-navy-dark",
+};
+
+export type FilterableTableProps<TData> = {
+  // Title row (rendered above the card, per design)
+  title?: string;
+  titleIcon?: ReactNode;
+  subtitle?: string;
+  badge?: ReactNode;
+  actions?: ReactNode;
+
+  // Toolbar
+  search?: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+  };
+  filters?: ReactNode;
+  onOpenFilters?: () => void;
+  onClearFilters?: () => void;
+  onColumnsClick?: () => void;
+
+  // Table
+  columns: AnyColumnDef<TData>[];
+  data: TData[];
+  loading?: boolean;
+  skeletonRowCount?: number;
+  error?: ReactNode;
+  emptyState?: ReactNode;
+
+  // Style
+  headerVariant?: HeaderVariant;
+  shadow?: boolean;
+
+  // Sorting / filtering (API-ready)
+  manualSorting?: boolean;
+  onSortingChange?: (sorting: SortingState) => void;
+  manualFiltering?: boolean;
+
+  // Pagination (API-ready)
+  manualPagination?: boolean;
+  pageCount?: number;
+  totalCount?: number;
+  initialPageSize?: number;
+  pageSizeOptions?: number[];
+  onPaginationChange?: (state: PaginationState) => void;
+
+  // Row interaction
+  onRowClick?: (row: TData) => void;
+  rowClassName?: string | ((row: TData) => string);
+  getRowId?: (row: TData, index: number) => string;
+
+  className?: string;
+};
+
+export default function FilterableTable<TData>({
+  title,
+  titleIcon,
+  subtitle,
+  badge,
+  actions,
+  search,
+  filters,
+  onOpenFilters,
+  onClearFilters,
+  onColumnsClick,
+  columns,
+  data,
+  loading = false,
+  skeletonRowCount = 5,
+  error,
+  emptyState,
+  headerVariant = "tinted",
+  shadow = true,
+  manualSorting = false,
+  onSortingChange,
+  manualFiltering = false,
+  manualPagination = false,
+  pageCount,
+  totalCount,
+  initialPageSize = 10,
+  pageSizeOptions,
+  onPaginationChange,
+  onRowClick,
+  rowClassName,
+  getRowId,
+  className,
+}: FilterableTableProps<TData>) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: initialPageSize,
+  });
+
+  const table = useReactTable({
+    data,
+    columns,
+    state: { sorting, pagination },
+    getRowId,
+    manualSorting,
+    manualPagination,
+    manualFiltering,
+    pageCount: manualPagination ? pageCount : undefined,
+    onSortingChange: (updater) => {
+      setSorting((prev) => {
+        const next = typeof updater === "function" ? updater(prev) : updater;
+        onSortingChange?.(next);
+        return next;
+      });
+    },
+    onPaginationChange: (updater) => {
+      setPagination((prev) => {
+        const next = typeof updater === "function" ? updater(prev) : updater;
+        onPaginationChange?.(next);
+        return next;
+      });
+    },
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+  });
+
+  const rows = table.getRowModel().rows;
+  const isEmpty = !loading && !error && rows.length === 0;
+  const showToolbar = Boolean(
+    search || filters || onOpenFilters || onClearFilters || onColumnsClick,
+  );
+
+  return (
+    <div className={cn("flex flex-col gap-[15px]", className)}>
+      {(title || actions) && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            {titleIcon}
+            <div className="flex flex-col gap-0.5">
+              <div className="flex items-center gap-2">
+                {title && (
+                  <h3 className="font-heading text-base font-semibold text-primary-navy-dark">
+                    {title}
+                  </h3>
+                )}
+                {badge}
+              </div>
+              {subtitle && <p className="text-xs text-info">{subtitle}</p>}
+            </div>
+          </div>
+
+          {actions && (
+            <div className="flex items-center gap-2.5">{actions}</div>
+          )}
+        </div>
+      )}
+
+      <Card padding="p-6" shadow={shadow} className="gap-[15px]">
+        {showToolbar && (
+          <TableToolbar
+            search={search}
+            onOpenFilters={onOpenFilters}
+            onClearFilters={onClearFilters}
+            onColumnsClick={onColumnsClick}
+          >
+            {filters}
+          </TableToolbar>
+        )}
+
+        <div className="overflow-hidden rounded-[10px] border border-c-eee">
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map((headerGroup) => (
+                <TableRow
+                  key={headerGroup.id}
+                  className={HEADER_ROW_STYLES[headerVariant]}
+                >
+                  {headerGroup.headers.map((header) => (
+                    <TableHead
+                      key={header.id}
+                      style={
+                        header.column.columnDef.size !== undefined
+                          ? { width: header.column.getSize() }
+                          : undefined
+                      }
+                      className={cn(
+                        "h-11 px-5 font-semibold",
+                        HEADER_TEXT_STYLES[headerVariant],
+                      )}
+                    >
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+
+            <TableBody>
+              {loading &&
+                Array.from({ length: skeletonRowCount }).map((_, i) => (
+                  <TableRow key={`skeleton-${i}`}>
+                    {columns.map((_, colIndex) => (
+                      <TableCell key={colIndex} className="px-5 py-[18px]">
+                        <Skeleton className="h-4 w-full max-w-32" />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+
+              {!loading && error && (
+                <TableRow>
+                  <TableCell
+                    colSpan={columns.length}
+                    className="h-28 text-center text-sm text-critical"
+                  >
+                    {error}
+                  </TableCell>
+                </TableRow>
+              )}
+
+              {!loading &&
+                !error &&
+                rows.map((row) => (
+                  <TableRow
+                    key={row.id}
+                    onClick={() => onRowClick?.(row.original)}
+                    className={cn(
+                      "cursor-pointer",
+                      typeof rowClassName === "function"
+                        ? rowClassName(row.original)
+                        : rowClassName,
+                    )}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="px-5 py-[18px]">
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+
+              {isEmpty && (
+                <TableRow>
+                  <TableCell
+                    colSpan={columns.length}
+                    className="h-28 text-center text-sm text-muted-foreground"
+                  >
+                    {emptyState ?? "No results found."}
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        <TablePagination
+          table={table}
+          totalCount={totalCount}
+          pageSizeOptions={pageSizeOptions}
+        />
+      </Card>
+    </div>
+  );
+}
