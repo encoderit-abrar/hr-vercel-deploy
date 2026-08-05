@@ -16,6 +16,15 @@ export const MIN_PAID_USERS = 5;
 export const DEFAULT_USERS = 25;
 export const ANNUAL_DISCOUNT = 0.2;
 
+export const RESIDENCE_TYPE_OPTIONS = [
+  "Nursing Home",
+  "Independent Living",
+  "Group Home",
+  "Senior Home",
+  "Memory Care",
+] as const;
+export type ResidenceType = (typeof RESIDENCE_TYPE_OPTIONS)[number];
+
 export interface PricingHighlightFeature {
   icon: ComponentType<{ size?: number; className?: string }>;
   label: string;

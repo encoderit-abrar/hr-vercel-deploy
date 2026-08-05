@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 
 type TagVariant =
+  | "cyan"
   | "success"
   | "warning"
   | "danger"
@@ -29,9 +30,10 @@ const shapes: Record<TagShape, string> = {
 };
 
 const variants = {
-  success: "bg-[#E7F4F4] text-[#0E7C7B]",
+  cyan: "bg-[#E7F4F4] text-[#0E7C7B]",
+  success: "bg-[#E9F5EE] text-[#3FA66D]",
   warning: "bg-[#FFF7E8] text-[#E9A23B]",
-  danger: "bg-[#FDECEC] text-[#E55353]",
+  danger: "bg-[#FBEAEA] text-[#D64545]",
   info: "bg-[#EEF3F8] text-[#61758D]",
   neutral: "bg-[#F4F5F7] text-[#5A6B80]",
   purple: "bg-[#F1EAFE] text-[#7656D6]",

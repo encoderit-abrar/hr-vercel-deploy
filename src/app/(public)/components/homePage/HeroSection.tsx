@@ -17,7 +17,7 @@ export default function HeroSection({}: HeroSectionProps) {
         {" "}
         <div className="space-y-[18px]">
           <Tags
-            variant="success"
+            variant="cyan"
             icon={<CircleCheck size={15} />}
             className="text-[13px] uppercase"
           >

@@ -14,9 +14,11 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import {
+  Column,
   ColumnDef,
   PaginationState,
   SortingState,
+  VisibilityState,
   flexRender,
   getCoreRowModel,
   getPaginationRowModel,
@@ -40,6 +42,18 @@ const HEADER_TEXT_STYLES: Record<HeaderVariant, string> = {
   plain: "text-primary-navy-dark",
 };
 
+function getColumnLabel<TData>(column: Column<TData, unknown>): string {
+  const meta = column.columnDef.meta as { label?: string } | undefined;
+  if (meta?.label) return meta.label;
+
+  const header = column.columnDef.header;
+  if (typeof header === "string") return header;
+
+  return column.id
+    .replace(/([A-Z])/g, " $1")
+    .replace(/^./, (char) => char.toUpperCase());
+}
+
 export type FilterableTableProps<TData> = {
   // Title row (rendered above the card, per design)
   title?: string;
@@ -55,9 +69,7 @@ export type FilterableTableProps<TData> = {
     placeholder?: string;
   };
   filters?: ReactNode;
-  onOpenFilters?: () => void;
   onClearFilters?: () => void;
-  onColumnsClick?: () => void;
 
   // Table
   columns: AnyColumnDef<TData>[];
@@ -100,9 +112,7 @@ export default function FilterableTable<TData>({
   actions,
   search,
   filters,
-  onOpenFilters,
   onClearFilters,
-  onColumnsClick,
   columns,
   data,
   loading = false,
@@ -130,11 +140,13 @@ export default function FilterableTable<TData>({
     pageIndex: 0,
     pageSize: initialPageSize,
   });
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
 
   const table = useReactTable({
     data,
     columns,
-    state: { sorting, pagination },
+    state: { sorting, pagination, columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getRowId,
     manualSorting,
     manualPagination,
@@ -161,8 +173,18 @@ export default function FilterableTable<TData>({
 
   const rows = table.getRowModel().rows;
   const isEmpty = !loading && !error && rows.length === 0;
+
+  const columnOptions = table
+    .getAllLeafColumns()
+    .filter((column) => column.getCanHide())
+    .map((column) => ({
+      id: column.id,
+      label: getColumnLabel(column),
+      visible: column.getIsVisible(),
+    }));
+
   const showToolbar = Boolean(
-    search || filters || onOpenFilters || onClearFilters || onColumnsClick,
+    search || filters || onClearFilters || columnOptions.length > 0,
   );
 
   return (
@@ -194,9 +216,11 @@ export default function FilterableTable<TData>({
         {showToolbar && (
           <TableToolbar
             search={search}
-            onOpenFilters={onOpenFilters}
             onClearFilters={onClearFilters}
-            onColumnsClick={onColumnsClick}
+            columnOptions={columnOptions}
+            onToggleColumn={(id, visible) =>
+              table.getColumn(id)?.toggleVisibility(visible)
+            }
           >
             {filters}
           </TableToolbar>

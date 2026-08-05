@@ -14,8 +14,8 @@ export default function AvatarCell({
   initials,
   title,
   subtitle,
-  avatarBg = "bg-primary",
-  avatarColor = "text-white",
+  avatarBg = "bg-[#EAF0FE]",
+  avatarColor = "text-[#8E88B1]",
   size = "size-[34px]",
   className,
 }: AvatarCellProps) {

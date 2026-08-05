@@ -57,15 +57,15 @@ export default function TablePagination<TData>({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-sm",
+        "flex flex-wrap items-center justify-between gap-3 md:px-4 py-2.5 text-sm",
         className,
       )}
     >
-      <p className="text-muted-foreground">
+      <p className="order-1 text-muted-foreground">
         Showing {from} to {to} of {rowCount} entries
       </p>
 
-      <div className="flex items-center gap-[5px]">
+      <div className="order-3 md:order-2 flex items-center gap-[5px]">
         <button
           type="button"
           onClick={() => table.previousPage()}
@@ -113,23 +113,24 @@ export default function TablePagination<TData>({
           <ChevronRightIcon size={12} />
         </button>
       </div>
-
-      <Select
-        value={String(pageSize)}
-        onValueChange={(value) => table.setPageSize(Number(value))}
-      >
-        <SelectTrigger className="h-9 border-c-eee">
-          <SelectValue />
-          <span className="text-muted-foreground">/ Page</span>
-        </SelectTrigger>
-        <SelectContent>
-          {pageSizeOptions.map((size) => (
-            <SelectItem key={size} value={String(size)}>
-              {size}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <div className="order-2 md:order-3">
+        <Select
+          value={String(pageSize)}
+          onValueChange={(value) => table.setPageSize(Number(value))}
+        >
+          <SelectTrigger className="h-9 border-c-eee">
+            <SelectValue />
+            <span className="text-muted-foreground">/ Page</span>
+          </SelectTrigger>
+          <SelectContent>
+            {pageSizeOptions.map((size) => (
+              <SelectItem key={size} value={String(size)}>
+                {size}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   );
 }

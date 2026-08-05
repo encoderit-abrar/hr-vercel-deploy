@@ -2,6 +2,8 @@
 
 import WidthContainer from "@/components/shared/WidthContainer";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -14,18 +16,26 @@ import {
   MIN_PAID_USERS,
   MIN_USERS,
   PRICING_PLANS,
+  RESIDENCE_TYPE_OPTIONS,
   calculateMonthlyTotal,
   recommendPlan,
   type BillingCycle,
 } from "./pricingData";
 
-function signupHref(planId: string, userCount: number, billingCycle: BillingCycle) {
+function signupHref(
+  planId: string,
+  userCount: number,
+  billingCycle: BillingCycle,
+) {
   return `/signup/account?plan=${planId}&users=${userCount}&cycle=${billingCycle}`;
 }
 
 export default function InteractivePricingSection() {
   const [userCount, setUserCount] = useState(DEFAULT_USERS);
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("annually");
+  const [selectedResidenceTypes, setSelectedResidenceTypes] = useState<
+    string[]
+  >([]);
 
   const recommendedPlan = useMemo(() => recommendPlan(userCount), [userCount]);
   const estimatedTotal = useMemo(
@@ -70,7 +80,11 @@ export default function InteractivePricingSection() {
           </div>
 
           <Button
-            render={<Link href={signupHref(recommendedPlan.id, userCount, billingCycle)} />}
+            render={
+              <Link
+                href={signupHref(recommendedPlan.id, userCount, billingCycle)}
+              />
+            }
             nativeButton={false}
             variant="secondary"
             className="relative shrink-0 px-[30px] py-3.5 shadow-[0px_12px_28px_-8px_rgba(14,124,123,0.7)]"
@@ -92,7 +106,7 @@ export default function InteractivePricingSection() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Calculator */}
-          <div className="flex flex-col justify-between rounded-[22px] border border-border bg-[#F6F8FA] p-5 pb-6 sm:p-[34px] sm:pb-[30px]">
+          <div className="flex flex-col justify-center rounded-[22px] border border-border bg-[#F6F8FA] p-5 pb-6 sm:p-[34px] sm:pb-[30px]">
             <div className="flex flex-col items-center gap-1.5">
               <div className="flex items-center gap-0 rounded-2xl border border-[#E1E7EE] bg-white p-2 shadow-[0px_4px_14px_0px_rgba(16,41,63,0.05)]">
                 <button
@@ -145,7 +159,10 @@ export default function InteractivePricingSection() {
             </div>
 
             <div className="flex flex-col items-center gap-2 pt-7">
-              <BillingCycleToggle value={billingCycle} onChange={setBillingCycle} />
+              <BillingCycleToggle
+                value={billingCycle}
+                onChange={setBillingCycle}
+              />
 
               <span className="rounded-xl bg-[#E4F1EF] px-3 py-1 font-manrope text-[12.5px] font-bold text-secondary">
                 Save up to {ANNUAL_DISCOUNT * 100}% annually
@@ -198,30 +215,54 @@ export default function InteractivePricingSection() {
             <div className="flex flex-col gap-3.5 rounded-[22px] border border-secondary bg-white p-5 shadow-[0px_4px_16px_0px_rgba(14,124,123,0.08)] sm:p-[26px]">
               <div>
                 <span className="w-fit rounded-xl bg-[#E4F1EF] px-[11px] py-[5px] font-manrope text-[11.5px] font-bold tracking-[0.087em] text-secondary uppercase">
-                  Recommended for you
+                  Select your residence type
                 </span>
               </div>
               <h4 className="font-outfit text-[20px] font-bold text-primary-navy-dark">
-                {recommendedPlan.name} Plan
+                What type of care do you provide?
               </h4>
 
-              {recommendedPlan.highlightFeatures && (
-                <div className="grid grid-cols-2 gap-x-3.5 gap-y-2.5">
-                  {recommendedPlan.highlightFeatures.map(
-                    ({ icon: Icon, label }) => (
-                      <div key={label} className="flex items-center gap-2">
-                        <Icon size={16} className="text-secondary" />
-                        <span className="font-manrope text-[13.5px] text-[#465364]">
-                          {label}
-                        </span>
-                      </div>
-                    ),
-                  )}
-                </div>
-              )}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {RESIDENCE_TYPE_OPTIONS.map((type) => {
+                  const checked = selectedResidenceTypes.includes(type);
+                  return (
+                    <label
+                      key={type}
+                      className={cn(
+                        "flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 transition-colors",
+                        checked
+                          ? "border-secondary bg-secondary/5"
+                          : "border-border bg-white",
+                      )}
+                    >
+                      <Checkbox
+                        checked={checked}
+                        onCheckedChange={(next) => {
+                          setSelectedResidenceTypes((prev) =>
+                            next
+                              ? [...prev, type]
+                              : prev.filter((value) => value !== type),
+                          );
+                        }}
+                      />
+                      <span className="font-manrope text-[13.5px] font-medium text-primary-navy-dark">
+                        {type}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
 
               <Button
-                render={<Link href={signupHref(recommendedPlan.id, userCount, billingCycle)} />}
+                render={
+                  <Link
+                    href={signupHref(
+                      recommendedPlan.id,
+                      userCount,
+                      billingCycle,
+                    )}
+                  />
+                }
                 nativeButton={false}
                 variant="secondary"
                 className="w-full py-3.5"
