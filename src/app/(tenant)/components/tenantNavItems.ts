@@ -14,6 +14,7 @@ import InventoryIcon from "@/components/icons/InventoryIcon";
 import MedicationIcon from "@/components/icons/MedicationIcon";
 import ResidencesIcon from "@/components/icons/ResidencesIcon";
 import StaffIcon from "@/components/icons/StaffIcon";
+import SupportTicketsIcon from "@/components/icons/SupportTicketsIcon";
 import SystemSettingsIcon from "@/components/icons/SystemSettingsIcon";
 import TrainingIcon from "@/components/icons/TrainingIcon";
 import type { SidebarNavItem } from "@/components/shared/Sidebar";
@@ -80,6 +81,11 @@ export const tenantNavItems: SidebarNavItem[] = [
     icon: AppointmentsIcon,
   },
   { label: "Training", href: "/dashboard/training", icon: TrainingIcon },
+  {
+    label: "Support & Tickets",
+    href: "/dashboard/support",
+    icon: SupportTicketsIcon,
+  },
   {
     label: "Settings",
     href: "/dashboard/settings",

@@ -33,6 +33,7 @@ export default function RootLayout({
       <body
         data-new-gr-c-s-check-loaded="14.1315.0"
         data-gr-ext-installed=""
+        cz-shortcut-listen="true"
         className="min-h-full flex flex-col"
       >
         <MainProvider>{children}</MainProvider>
