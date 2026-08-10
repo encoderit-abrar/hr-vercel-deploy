@@ -42,7 +42,7 @@ export default function ModalTabs({
       <TabsList
         variant="line"
         className={cn(
-          "h-auto w-full flex-nowrap justify-start gap-4 overflow-x-auto rounded-none border-b border-border bg-transparent p-0 sm:gap-5",
+          "h-auto w-full flex-nowrap items-end justify-start gap-4 overflow-x-auto rounded-none border-b border-border bg-transparent p-0 sm:gap-5",
           listClassName,
         )}
       >
@@ -51,7 +51,7 @@ export default function ModalTabs({
             key={item.value}
             value={item.value}
             disabled={item.disabled}
-            className="h-auto flex-none justify-start gap-1.5 rounded-none border-none px-0.5 pb-3 font-outfit text-[13.5px] font-medium whitespace-nowrap text-muted-foreground shadow-none after:bottom-0 after:h-[2px] after:bg-primary data-active:bg-transparent data-active:text-primary dark:data-active:bg-transparent"
+            className="group h-auto flex-none justify-start gap-1.5 rounded-none border-none px-0.5 pb-3 font-outfit text-[13.5px] font-medium whitespace-nowrap text-muted-foreground shadow-none after:h-[2px] after:bg-secondary group-data-horizontal/tabs:after:bottom-0 data-active:bg-transparent data-active:text-secondary dark:data-active:bg-transparent"
           >
             {item.icon}
             {item.label}

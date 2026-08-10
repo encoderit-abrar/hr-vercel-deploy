@@ -102,6 +102,8 @@ export type FilterableTableProps<TData> = {
   getRowId?: (row: TData, index: number) => string;
 
   className?: string;
+  /** Override the wrapping Card's className, e.g. to match a different border radius/color */
+  cardClassName?: string;
 };
 
 export default function FilterableTable<TData>({
@@ -134,6 +136,7 @@ export default function FilterableTable<TData>({
   rowClassName,
   getRowId,
   className,
+  cardClassName,
 }: FilterableTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [pagination, setPagination] = useState<PaginationState>({
@@ -212,7 +215,7 @@ export default function FilterableTable<TData>({
         </div>
       )}
 
-      <Card padding="p-6" shadow={shadow} className="gap-[15px]">
+      <Card padding="p-6" shadow={shadow} className={cn("gap-[15px]", cardClassName)}>
         {showToolbar && (
           <TableToolbar
             search={search}
@@ -226,7 +229,7 @@ export default function FilterableTable<TData>({
           </TableToolbar>
         )}
 
-        <div className="overflow-hidden rounded-[10px] border border-c-eee">
+        <div className="overflow-x-auto overflow-y-hidden rounded-[10px] border border-c-eee">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (

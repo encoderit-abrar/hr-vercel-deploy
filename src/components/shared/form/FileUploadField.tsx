@@ -1,7 +1,7 @@
 "use client";
 
 import { FileText, UploadCloud, X } from "lucide-react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import FieldShell from "./FieldShell";
@@ -22,6 +22,8 @@ export interface FileUploadFieldProps {
   containerClassName?: string;
   labelClassName?: string;
   dropzoneClassName?: string;
+  /** Shows an inline image preview inside the dropzone once a file is selected, instead of the upload prompt + file list. */
+  previewImage?: boolean;
 }
 
 export default function FileUploadField({
@@ -40,6 +42,7 @@ export default function FileUploadField({
   containerClassName,
   labelClassName,
   dropzoneClassName,
+  previewImage = false,
 }: FileUploadFieldProps) {
   const [internalFiles, setInternalFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -49,6 +52,18 @@ export default function FileUploadField({
   const inputId = id ?? generatedId;
 
   const files = value ?? internalFiles;
+  const previewFile = previewImage ? files[0] : undefined;
+
+  const previewUrl = useMemo(
+    () => (previewFile ? URL.createObjectURL(previewFile) : undefined),
+    [previewFile],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const applyFiles = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
@@ -103,20 +118,45 @@ export default function FileUploadField({
           if (!disabled) applyFiles(event.dataTransfer.files);
         }}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border-2 border-dashed border-border bg-muted/30 px-6 py-7 text-center transition-colors",
+          "relative flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border-2 border-dashed border-border bg-muted/30 px-6 py-7 text-center transition-colors",
           isDragging && "border-ring bg-muted/60",
           disabled && "pointer-events-none cursor-not-allowed",
           (error || sizeError) && "border-critical",
+          previewUrl && "border-solid p-0",
           dropzoneClassName,
         )}
       >
-        <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent text-accent-foreground">
-          <UploadCloud className="size-5" />
-        </span>
-        <p className="font-outfit text-sm font-semibold text-foreground">
-          Click to upload <span className="font-normal text-muted-foreground">or drag &amp; drop</span>
-        </p>
-        <p className="font-outfit text-[11.5px] text-muted-foreground">{hint}</p>
+        {previewUrl ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={previewUrl}
+              alt={previewFile?.name ?? "Preview"}
+              className="h-40 w-full rounded-[12px] object-cover"
+            />
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                removeFile(0);
+              }}
+              aria-label="Remove photo"
+              className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+            >
+              <X className="size-4" />
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent text-accent-foreground">
+              <UploadCloud className="size-5" />
+            </span>
+            <p className="font-outfit text-sm font-semibold text-foreground">
+              Click to upload <span className="font-normal text-muted-foreground">or drag &amp; drop</span>
+            </p>
+            <p className="font-outfit text-[11.5px] text-muted-foreground">{hint}</p>
+          </>
+        )}
         <input
           ref={inputRef}
           id={inputId}
@@ -129,7 +169,7 @@ export default function FileUploadField({
         />
       </div>
 
-      {files.length > 0 && (
+      {!previewUrl && files.length > 0 && (
         <ul className="flex flex-col gap-2">
           {files.map((file, index) => (
             <li

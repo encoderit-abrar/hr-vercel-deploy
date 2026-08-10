@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 export interface SwitchFieldProps {
   label: ReactNode;
   description?: ReactNode;
+  icon?: ReactNode;
+  iconClassName?: string;
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -15,11 +17,14 @@ export interface SwitchFieldProps {
   id?: string;
   containerClassName?: string;
   labelClassName?: string;
+  switchClassName?: string;
 }
 
 export default function SwitchField({
   label,
   description,
+  icon,
+  iconClassName,
   checked,
   defaultChecked,
   onCheckedChange,
@@ -28,6 +33,7 @@ export default function SwitchField({
   id,
   containerClassName,
   labelClassName,
+  switchClassName,
 }: SwitchFieldProps) {
   const generatedId = useId();
   const switchId = id ?? generatedId;
@@ -40,21 +46,33 @@ export default function SwitchField({
         containerClassName,
       )}
     >
-      <div className="flex flex-col gap-0.5">
-        <Label
-          htmlFor={switchId}
-          className={cn(
-            "font-outfit text-[13.5px] font-medium text-foreground",
-            labelClassName,
-          )}
-        >
-          {label}
-        </Label>
-        {description && (
-          <span className="font-outfit text-[12.5px] text-muted-foreground">
-            {description}
+      <div className="flex items-center gap-3">
+        {icon && (
+          <span
+            className={cn(
+              "flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-muted text-muted-foreground [&_svg]:size-4",
+              iconClassName,
+            )}
+          >
+            {icon}
           </span>
         )}
+        <div className="flex flex-col gap-0.5">
+          <Label
+            htmlFor={switchId}
+            className={cn(
+              "font-outfit text-[13.5px] font-medium text-foreground",
+              labelClassName,
+            )}
+          >
+            {label}
+          </Label>
+          {description && (
+            <span className="font-outfit text-[12.5px] text-muted-foreground">
+              {description}
+            </span>
+          )}
+        </div>
       </div>
       <Switch
         id={switchId}
@@ -63,6 +81,7 @@ export default function SwitchField({
         defaultChecked={defaultChecked}
         onCheckedChange={onCheckedChange}
         disabled={disabled}
+        className={switchClassName}
       />
     </div>
   );

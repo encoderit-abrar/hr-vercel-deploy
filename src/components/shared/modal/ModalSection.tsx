@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 
 export interface ModalSectionProps {
   icon?: ReactNode;
+  iconClassName?: string;
   title: ReactNode;
   description?: ReactNode;
   /** Rendered top-right of the header row, e.g. an inline toggle or link */
@@ -16,6 +17,7 @@ export interface ModalSectionProps {
 
 export default function ModalSection({
   icon,
+  iconClassName,
   title,
   description,
   action,
@@ -33,7 +35,12 @@ export default function ModalSection({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           {icon && (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-accent text-accent-foreground [&_svg]:size-4">
+            <span
+              className={cn(
+                "flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-accent text-accent-foreground [&_svg]:size-4",
+                iconClassName,
+              )}
+            >
               {icon}
             </span>
           )}
