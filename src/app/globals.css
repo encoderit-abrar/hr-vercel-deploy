@@ -218,7 +218,7 @@
   --popover-foreground: #f3f4f6;
   --primary: #4a85c5;
   --primary-foreground: #ffffff;
-  --primary-navy-dark: #0a1424;
+  --primary-navy-dark: #f1f5f9;
   --secondary: #149b9a;
   --secondary-foreground: #ffffff;
   --secondary-teal-hover: #2dd4bf;
@@ -307,7 +307,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-white text-foreground;
+    @apply bg-card text-foreground;
   }
   html {
     @apply font-sans;

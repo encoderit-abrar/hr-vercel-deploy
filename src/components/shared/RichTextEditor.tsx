@@ -37,7 +37,7 @@ export interface RichTextEditorProps {
 }
 
 const EDITOR_CONTENT_CLASS =
-  "min-h-[--rte-min-height] text-[14px] leading-[1.6] text-[#465364] focus:outline-none " +
+  "min-h-[--rte-min-height] text-[14px] leading-[1.6] text-[#465364] dark:text-foreground focus:outline-none " +
   "[&_p]:m-0 [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 " +
   "[&_a]:text-link [&_a]:underline";
 
@@ -159,14 +159,14 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(
     return (
       <div
         className={cn(
-          "flex flex-col overflow-hidden rounded-xl border border-[#E1E7EE]",
+          "flex flex-col overflow-hidden rounded-xl border border-[#E1E7EE] dark:border-border",
           className,
         )}
       >
         {editable && (
           <div
             className={cn(
-              "flex items-center gap-1 border-b border-[#EAEEF3] bg-[#F7F9FB] px-3 py-2",
+              "flex items-center gap-1 border-b border-[#EAEEF3] dark:border-border bg-[#F7F9FB] dark:bg-muted px-3 py-2",
               toolbarClassName,
             )}
           >
@@ -178,8 +178,8 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(
                 title={label}
                 onClick={onClick}
                 className={cn(
-                  "flex size-7 items-center justify-center rounded-[7px] text-[#5A6B80] transition-colors hover:bg-white hover:text-primary-navy-dark",
-                  active && "bg-white text-primary-navy-dark shadow-sm",
+                  "flex size-7 items-center justify-center rounded-[7px] text-[#5A6B80] dark:text-muted-foreground transition-colors hover:bg-card hover:text-primary-navy-dark",
+                  active && "bg-card text-primary-navy-dark shadow-sm",
                 )}
               >
                 <Icon size={15} />
@@ -188,9 +188,9 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(
           </div>
         )}
 
-        <div className="relative bg-white px-3.5 py-3">
+        <div className="relative bg-card px-3.5 py-3">
           {isEmpty && (
-            <span className="pointer-events-none absolute top-3 left-3.5 text-[14px] text-[#A9B4C0]">
+            <span className="pointer-events-none absolute top-3 left-3.5 text-[14px] text-[#A9B4C0] dark:text-muted-foreground">
               {placeholder}
             </span>
           )}

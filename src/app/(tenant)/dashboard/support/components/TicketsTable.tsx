@@ -15,12 +15,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useTheme } from "@/components/shared/ThemeProvider";
 import { cn } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Ticket as TicketIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Ticket, TicketPriority, TicketStatus } from "../data";
-import { PRIORITY_META, STATUS_META } from "./ticketMeta";
+import { PRIORITY_META, STATUS_META, type PillMeta } from "./ticketMeta";
 
 const STATUS_SELECT_ITEMS = {
   all: "All Tickets",
@@ -38,11 +39,22 @@ const PRIORITY_SELECT_ITEMS = {
   Critical: "Critical",
 };
 
-function MetaBadge({ label, bg, text }: { label: string; bg: string; text: string }) {
+function MetaBadge({
+  label,
+  meta,
+  isDark,
+}: {
+  label: string;
+  meta: PillMeta;
+  isDark: boolean;
+}) {
   return (
     <span
       className="inline-flex items-center rounded-full px-2.5 py-1 text-[11.5px] font-semibold"
-      style={{ backgroundColor: bg, color: text }}
+      style={{
+        backgroundColor: isDark ? meta.darkBg : meta.bg,
+        color: isDark ? meta.darkText : meta.text,
+      }}
     >
       {label}
     </span>
@@ -53,6 +65,7 @@ function buildColumns(
   onView: (ticket: Ticket) => void,
   onEdit: (ticket: Ticket) => void,
   onRequestDelete: (ticket: Ticket) => void,
+  isDark: boolean,
 ): ColumnDef<Ticket>[] {
   return [
     {
@@ -79,7 +92,7 @@ function buildColumns(
       cell: ({ getValue }) => {
         const priority = getValue<TicketPriority>();
         const meta = PRIORITY_META[priority];
-        return <MetaBadge label={priority} bg={meta.bg} text={meta.text} />;
+        return <MetaBadge label={priority} meta={meta} isDark={isDark} />;
       },
     },
     {
@@ -88,7 +101,7 @@ function buildColumns(
       cell: ({ getValue }) => {
         const status = getValue<TicketStatus>();
         const meta = STATUS_META[status];
-        return <MetaBadge label={status} bg={meta.bg} text={meta.text} />;
+        return <MetaBadge label={status} meta={meta} isDark={isDark} />;
       },
     },
     {
@@ -147,10 +160,12 @@ export default function TicketsTable({
   const [organizationFilter, setOrganizationFilter] = useState<string>("all");
   const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
   const debouncedSearch = useDebouncedValue(searchInput, 250);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const columns = useMemo(
-    () => buildColumns(onView, onEdit, onRequestDelete),
-    [onView, onEdit, onRequestDelete],
+    () => buildColumns(onView, onEdit, onRequestDelete, isDark),
+    [onView, onEdit, onRequestDelete, isDark],
   );
 
   const organizationOptions = useMemo(
@@ -226,7 +241,7 @@ export default function TicketsTable({
     <FilterableTable
       title="All Tickets"
       titleIcon={
-        <span className="flex size-9 items-center justify-center rounded-[10px] bg-[#EEF1F5] text-primary-navy-dark">
+        <span className="flex size-9 items-center justify-center rounded-[10px] bg-[#EEF1F5] dark:bg-muted text-primary-navy-dark">
           <TicketIcon size={16} />
         </span>
       }
@@ -235,7 +250,10 @@ export default function TicketsTable({
       data={filteredData}
       onRowClick={onView}
       rowClassName={(ticket) =>
-        cn(ticket.priority === "Critical" && "bg-[#FDF3F3] hover:bg-[#FCEAEA]")
+        cn(
+          ticket.priority === "Critical" &&
+            "bg-[#FDF3F3] hover:bg-[#FCEAEA] dark:bg-[#2a1616] dark:hover:bg-[#3b1b1b]",
+        )
       }
       search={{
         value: searchInput,

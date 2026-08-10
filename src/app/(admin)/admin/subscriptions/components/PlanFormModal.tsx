@@ -142,7 +142,7 @@ function CheckboxCard({
     <label
       className={cn(
         "flex cursor-pointer items-center gap-2.5 rounded-[13px] border p-3.5 transition-colors",
-        checked ? "border-secondary/30 bg-secondary/5" : "border-border bg-white",
+        checked ? "border-secondary/30 bg-secondary/5" : "border-border bg-card",
       )}
     >
       <Checkbox checked={checked} onCheckedChange={onCheckedChange} />
@@ -171,7 +171,7 @@ function LimitCard({
   max?: number;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[13px] border border-border bg-white p-3.5">
+    <div className="flex flex-col gap-3 rounded-[13px] border border-border bg-card p-3.5">
       <div className="flex items-center gap-2.5">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-accent text-accent-foreground">
           {icon}
@@ -283,7 +283,7 @@ function PlanPreviewCard({ values }: { values: PlanFormValues }) {
   const annual = formatMoney(values.annualPrice ?? "");
 
   return (
-    <div className="overflow-hidden rounded-[16px] border border-border bg-white shadow-[0px_2px_8px_0px_rgba(20,40,70,0.05)]">
+    <div className="overflow-hidden rounded-[16px] border border-border bg-card shadow-[0px_2px_8px_0px_rgba(20,40,70,0.05)]">
       <div className="flex flex-col gap-0.5 bg-[linear-gradient(149deg,#1C2E4A_0%,#24406B_100%)] p-4">
         <span className="inline-flex w-fit items-center rounded-full bg-white/15 px-2.5 py-1 font-outfit text-[10.5px] font-bold tracking-wide text-white uppercase">
           {values.type} Plan
@@ -333,7 +333,7 @@ function PlanPreviewCard({ values }: { values: PlanFormValues }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#F0F2F5] px-4 py-3">
+      <div className="flex items-center justify-between border-t border-[#F0F2F5] dark:border-border px-4 py-3">
         <span className="font-outfit text-[12.5px] text-muted-foreground">
           Features enabled
         </span>
@@ -413,7 +413,7 @@ export default function PlanFormModal({
         />
 
         <ModalBody unstyled className="min-h-0">
-          <ModalBodyNav width="w-full lg:w-[300px]" className="gap-5 bg-[#F6F8FA]">
+          <ModalBodyNav width="w-full lg:w-[300px]" className="gap-5 bg-[#F6F8FA] dark:bg-muted/40">
             <div className="flex flex-col gap-2">
               <span className="font-outfit text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                 Live Preview
@@ -449,7 +449,7 @@ export default function PlanFormModal({
               </ul>
             </div>
 
-            <div className="flex flex-col gap-2 rounded-[12px] border border-border bg-white p-3.5">
+            <div className="flex flex-col gap-2 rounded-[12px] border border-border bg-card p-3.5">
               <div className="flex items-center justify-between font-outfit text-[12.5px] text-muted-foreground">
                 <span>Completion</span>
                 <span>{completionPercent}%</span>

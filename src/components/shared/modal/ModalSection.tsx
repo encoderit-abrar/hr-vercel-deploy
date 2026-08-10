@@ -26,7 +26,7 @@ export default function ModalSection({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-[14px] border border-border bg-white p-4 shadow-[0px_1px_3px_0px_rgba(16,42,67,0.04)] sm:gap-4 sm:p-5",
+        "flex flex-col gap-3 rounded-[14px] border border-border bg-card p-4 shadow-[0px_1px_3px_0px_rgba(16,42,67,0.04)] sm:gap-4 sm:p-5",
         className,
       )}
     >

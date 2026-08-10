@@ -37,7 +37,7 @@ export default function PermissionsMatrixView({
 
   return (
     <div className="flex flex-col gap-5 lg:flex-row">
-      <div className="flex shrink-0 flex-col gap-1 rounded-[10px] border border-border bg-white p-4 lg:w-[300px]">
+      <div className="flex shrink-0 flex-col gap-1 rounded-[10px] border border-border bg-card p-4 lg:w-[300px]">
         <h3 className="font-outfit text-[14.5px] font-semibold text-primary-navy-dark">
           Select Role
         </h3>
@@ -79,7 +79,7 @@ export default function PermissionsMatrixView({
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         {selectedRole ? (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-card p-4">
               <div className="flex items-center gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-accent text-accent-foreground">
                   <ShieldCheck size={18} />

@@ -91,7 +91,7 @@ export default function TicketConversationDrawer({
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetContent
         side="right"
-        className="gap-0 bg-[#F7F9FB] p-0"
+        className="gap-0 bg-[#F7F9FB] dark:bg-muted p-0"
         style={{
           width: "min(97vw, 1066px)",
           maxWidth: "min(97vw, 1066px)",
@@ -104,7 +104,7 @@ export default function TicketConversationDrawer({
             onReplyClick={handleReplyClick}
           />
 
-          <div className="flex items-center gap-5 border-b border-[#EAEEF3] bg-white px-6 sm:px-7 lg:hidden">
+          <div className="flex items-center gap-5 border-b border-[#EAEEF3] dark:border-border bg-card px-6 sm:px-7 lg:hidden">
             {(["reply", "details"] as const).map((tab) => (
               <button
                 key={tab}

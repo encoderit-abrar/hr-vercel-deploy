@@ -66,7 +66,7 @@ export default function NotificationsPopover({
   return (
     <div
       className={cn(
-        "flex w-[380px] max-w-[92vw] flex-col gap-5 rounded-[10px] bg-white px-6 py-5 shadow-[0px_10px_30px_0px_rgba(16,42,67,0.12)]",
+        "flex w-[380px] max-w-[92vw] flex-col gap-5 rounded-[10px] bg-card px-6 py-5 shadow-[0px_10px_30px_0px_rgba(16,42,67,0.12)]",
         className,
       )}
     >
@@ -121,8 +121,8 @@ export default function NotificationsPopover({
 
         {visible.map((item) => (
           <div key={item.id} className="flex items-center gap-2">
-            <div className="flex shrink-0 items-center justify-center rounded-[5px] bg-[#EAF0FE] p-[5px]">
-              <span className="text-xs font-semibold text-[#8E88B1]">
+            <div className="flex shrink-0 items-center justify-center rounded-[5px] bg-[#EAF0FE] dark:bg-[#1e2340] p-[5px]">
+              <span className="text-xs font-semibold text-[#8E88B1] dark:text-[#a89adb]">
                 {item.initials}
               </span>
             </div>

@@ -71,7 +71,7 @@ const ORGANIZATIONS: Organization[] = [
 
 const PLAN_STYLES: Record<Organization["plan"], string> = {
   Enterprise: "bg-info-bg text-primary",
-  Professional: "bg-[#E7F4F4] text-secondary",
+  Professional: "bg-[#E7F4F4] dark:bg-[#12302f] text-secondary",
   Standard: "bg-warning-bg text-warning-strong",
 };
 
@@ -121,7 +121,7 @@ const columns: ColumnDef<Organization>[] = [
     accessorKey: "users",
     header: "Users",
     cell: ({ getValue }) => (
-      <span className="font-semibold text-[#334155]">{getValue<number>()}</span>
+      <span className="font-semibold text-[#334155] dark:text-foreground">{getValue<number>()}</span>
     ),
   },
   {

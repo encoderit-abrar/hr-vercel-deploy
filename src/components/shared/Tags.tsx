@@ -30,13 +30,13 @@ const shapes: Record<TagShape, string> = {
 };
 
 const variants = {
-  cyan: "bg-[#E7F4F4] text-[#0E7C7B]",
-  success: "bg-[#E9F5EE] text-[#3FA66D]",
-  warning: "bg-[#FFF7E8] text-[#E9A23B]",
-  danger: "bg-[#FBEAEA] text-[#D64545]",
-  info: "bg-[#EEF3F8] text-[#61758D]",
-  neutral: "bg-[#F4F5F7] text-[#5A6B80]",
-  purple: "bg-[#F1EAFE] text-[#7656D6]",
+  cyan: "bg-[#E7F4F4] text-[#0E7C7B] dark:bg-[#12302f] dark:text-[#2dd4bf]",
+  success: "bg-[#E9F5EE] text-[#3FA66D] dark:bg-[#132e1f] dark:text-[#4fb97d]",
+  warning: "bg-[#FFF7E8] text-[#E9A23B] dark:bg-[#3b2d17] dark:text-[#f5b054]",
+  danger: "bg-[#FBEAEA] text-[#D64545] dark:bg-[#3b1b1b] dark:text-[#e85d5d]",
+  info: "bg-[#EEF3F8] text-[#61758D] dark:bg-[#1a2332] dark:text-[#8e9eaf]",
+  neutral: "bg-[#F4F5F7] text-[#5A6B80] dark:bg-[#1a2332] dark:text-[#8e9eaf]",
+  purple: "bg-[#F1EAFE] text-[#7656D6] dark:bg-[#241c3b] dark:text-[#9b85e0]",
 };
 
 const sizes = {

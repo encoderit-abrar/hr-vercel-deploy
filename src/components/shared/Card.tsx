@@ -13,9 +13,9 @@ type CardProps = {
 };
 
 const toneStyles: Record<CardTone, string> = {
-  default: "bg-white border-c-eee",
-  success: "bg-[#F1FAF6] border-[#CDE9DA]",
-  danger: "bg-white border-[#F2DDDD]",
+  default: "bg-card border-c-eee",
+  success: "bg-[#F1FAF6] dark:bg-[#132e1f] border-[#CDE9DA] dark:border-[#1f4a33]",
+  danger: "bg-card border-[#F2DDDD] dark:border-[#4a2323]",
 };
 
 export default function Card({

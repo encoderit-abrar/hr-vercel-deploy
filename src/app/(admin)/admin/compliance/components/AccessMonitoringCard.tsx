@@ -14,7 +14,7 @@ const STAT_ICONS: Record<string, ReactNode> = {
 
 function StatRow({ stat }: { stat: AccessMonitoringStat }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-[#EEF1F4] py-3.5 last:border-b-0 last:pb-0">
+    <div className="flex items-center justify-between gap-3 border-b border-[#EEF1F4] dark:border-border py-3.5 last:border-b-0 last:pb-0">
       <div className="flex items-center gap-2 text-primary">
         {STAT_ICONS[stat.id]}
         <span className="text-[14.5px] font-medium">{stat.label}</span>

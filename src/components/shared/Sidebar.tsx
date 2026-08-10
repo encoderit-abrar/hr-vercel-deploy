@@ -53,7 +53,7 @@ export default function Sidebar({
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label="Open sidebar"
-        className="fixed left-4 top-4 z-30 flex size-10 items-center justify-center rounded-lg border border-border bg-white shadow-sm transition-colors hover:bg-muted lg:hidden"
+        className="fixed left-4 top-4 z-30 flex size-10 items-center justify-center rounded-lg border border-border bg-card shadow-sm transition-colors hover:bg-muted lg:hidden"
       >
         <Menu size={20} className="text-primary-navy-dark" />
       </button>
@@ -128,7 +128,7 @@ function SidebarContent({
   return (
     <aside
       className={cn(
-        "relative h-dvh shrink-0 flex-col border-0 bg-white lg:bg-transparent transition-[width] duration-300 ease-in-out",
+        "relative h-dvh shrink-0 flex-col border-0 bg-sidebar lg:bg-transparent transition-[width] duration-300 ease-in-out",
         collapsed ? "w-20" : "w-64",
         className,
       )}
@@ -148,7 +148,7 @@ function SidebarContent({
         </div>
         <span
           className={cn(
-            "truncate text-sm font-semibold text-[#09090B] transition-all duration-200",
+            "truncate text-sm font-semibold text-[#09090B] dark:text-foreground transition-all duration-200",
             collapsed && "w-0 opacity-0",
           )}
         >

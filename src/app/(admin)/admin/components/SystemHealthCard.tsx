@@ -37,7 +37,7 @@ const SERVICES = [
 
 export default function SystemHealthCard() {
   return (
-    <div className="flex w-full shrink-0 flex-col items-stretch rounded-[10px] border border-c-eee bg-white px-[22px] py-5 shadow-[0px_1px_2px_0px_rgba(16,42,67,0.04)] lg:w-[420px]">
+    <div className="flex w-full shrink-0 flex-col items-stretch rounded-[10px] border border-c-eee bg-card px-[22px] py-5 shadow-[0px_1px_2px_0px_rgba(16,42,67,0.04)] lg:w-[420px]">
       <div className="flex items-center justify-between gap-3 pb-4">
         <h3 className="font-heading text-base font-semibold text-primary-navy-dark">
           System Health
@@ -56,10 +56,12 @@ export default function SystemHealthCard() {
           <div
             key={service.title}
             className={`flex items-center gap-3 py-3 ${
-              index !== SERVICES.length - 1 ? "border-b border-[#EEF1F4]" : ""
+              index !== SERVICES.length - 1
+                ? "border-b border-[#EEF1F4] dark:border-border"
+                : ""
             }`}
           >
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#F1F5F9]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#F1F5F9] dark:bg-muted">
               <service.icon size={18} className="text-primary-navy-dark" />
             </div>
 
@@ -82,7 +84,7 @@ export default function SystemHealthCard() {
 
       <button
         type="button"
-        className="mt-3.5 flex h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E4E8ED] bg-[#F7F9FB] text-sm font-medium text-primary transition-colors hover:bg-muted"
+        className="mt-3.5 flex h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E4E8ED] dark:border-border bg-[#F7F9FB] dark:bg-muted text-sm font-medium text-primary transition-colors hover:bg-muted"
       >
         View System Status
         <ArrowRight size={16} />

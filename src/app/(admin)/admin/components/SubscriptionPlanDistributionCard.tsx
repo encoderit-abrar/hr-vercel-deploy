@@ -14,7 +14,7 @@ const TOTAL = PLANS.reduce((sum, plan) => sum + plan.value, 0);
 
 export default function SubscriptionPlanDistributionCard() {
   return (
-    <div className="flex h-full w-full shrink-0 flex-col items-stretch rounded-[10px] border border-c-eee bg-white px-[22px] py-5 shadow-[0px_1px_2px_0px_rgba(16,42,67,0.04)] lg:w-[420px]">
+    <div className="flex h-full w-full shrink-0 flex-col items-stretch rounded-[10px] border border-c-eee bg-card px-[22px] py-5 shadow-[0px_1px_2px_0px_rgba(16,42,67,0.04)] lg:w-[420px]">
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-heading text-base font-semibold text-primary-navy-dark">
           Subscription Plan Distribution
@@ -60,7 +60,7 @@ export default function SubscriptionPlanDistributionCard() {
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-8 border-b border-[#EEF1F4] pb-2.5 text-[11px] font-medium text-info">
+      <div className="flex items-center justify-center gap-8 border-b border-[#EEF1F4] dark:border-border pb-2.5 text-[11px] font-medium text-info">
         <span>Tenants</span>
         <span>%</span>
       </div>
@@ -71,7 +71,7 @@ export default function SubscriptionPlanDistributionCard() {
             key={plan.label}
             className={cn(
               "flex items-center justify-between gap-3 py-2.5",
-              index !== PLANS.length - 1 && "border-b border-[#EEF1F4]",
+              index !== PLANS.length - 1 && "border-b border-[#EEF1F4] dark:border-border",
             )}
           >
             <div className="flex items-center gap-2">

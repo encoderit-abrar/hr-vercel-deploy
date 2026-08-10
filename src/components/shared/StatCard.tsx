@@ -60,7 +60,7 @@ export function StatLabel({ children, uppercase, className }: StatLabelProps) {
     <p
       className={cn(
         uppercase
-          ? "text-[11px] font-semibold tracking-wide text-[#94A3B8] uppercase"
+          ? "text-[11px] font-semibold tracking-wide text-[#94A3B8] dark:text-muted-foreground uppercase"
           : "text-[13px] font-medium text-info",
         className,
       )}

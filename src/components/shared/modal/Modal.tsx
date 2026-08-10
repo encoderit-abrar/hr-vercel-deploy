@@ -70,7 +70,7 @@ export default function Modal({
         <DialogContent
           showCloseButton={false}
           className={cn(
-            "flex flex-col max-h-[90vh] gap-0 overflow-hidden rounded-[18px] border-none bg-white p-0 shadow-[0px_24px_70px_-12px_rgba(16,41,67,0.45)] sm:max-w-[calc(100%-2rem)]",
+            "flex flex-col max-h-[90vh] gap-0 overflow-hidden rounded-[18px] border-none bg-card p-0 shadow-[0px_24px_70px_-12px_rgba(16,41,67,0.45)] sm:max-w-[calc(100%-2rem)]",
             sizeClassMap[size],
             tall && "h-[min(920px,calc(100vh-4rem))]",
             className,

@@ -46,7 +46,7 @@ export default function NumberStepperField({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-[10px] border border-border bg-white px-2 py-1.5",
+        "flex items-center gap-2 rounded-[10px] border border-border bg-card px-2 py-1.5",
         disabled && "pointer-events-none opacity-50",
         className,
       )}

@@ -43,12 +43,12 @@ export default function TicketReplyComposer({
     <div
       ref={containerRef}
       className={cn(
-        "flex flex-col gap-3 border-t border-[#EAEEF3] bg-white px-6 py-4 sm:px-7",
+        "flex flex-col gap-3 border-t border-[#EAEEF3] dark:border-border bg-card px-6 py-4 sm:px-7",
         className,
       )}
     >
       {isClosed ? (
-        <p className="flex items-center gap-1.5 text-[13px] text-[#94A0AF]">
+        <p className="flex items-center gap-1.5 text-[13px] text-[#94A0AF] dark:text-muted-foreground">
           <Lock size={13} />
           This ticket is closed and the conversation is read-only.
         </p>
@@ -70,14 +70,14 @@ export default function TicketReplyComposer({
               {attachments.map((file, index) => (
                 <span
                   key={`${file.name}-${index}`}
-                  className="flex items-center gap-1.5 rounded-full border border-[#E1E7EE] bg-[#F7F9FB] py-1 pr-1.5 pl-2.5 text-[12px] text-[#54627A]"
+                  className="flex items-center gap-1.5 rounded-full border border-[#E1E7EE] dark:border-border bg-[#F7F9FB] dark:bg-muted py-1 pr-1.5 pl-2.5 text-[12px] text-[#54627A] dark:text-muted-foreground"
                 >
                   {file.name}
                   <button
                     type="button"
                     aria-label={`Remove ${file.name}`}
                     onClick={() => onRemoveAttachment(index)}
-                    className="flex size-4 items-center justify-center rounded-full hover:bg-[#E1E7EE]"
+                    className="flex size-4 items-center justify-center rounded-full hover:bg-[#E1E7EE] dark:hover:bg-border"
                   >
                     <X size={11} />
                   </button>
@@ -101,7 +101,7 @@ export default function TicketReplyComposer({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex h-9 items-center gap-1.5 rounded-[10px] border border-[#D9E0E8] px-3.5 text-[13px] font-medium text-[#54627A] transition-colors hover:bg-muted"
+              className="flex h-9 items-center gap-1.5 rounded-[10px] border border-[#D9E0E8] dark:border-border px-3.5 text-[13px] font-medium text-[#54627A] dark:text-muted-foreground transition-colors hover:bg-muted"
             >
               <Paperclip size={14} />
               Attach File

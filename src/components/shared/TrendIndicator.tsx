@@ -37,7 +37,7 @@ export default function TrendIndicator({
       </span>
 
       {compareLabel && (
-        <span className="text-xs text-[#94A3B8]">{compareLabel}</span>
+        <span className="text-xs text-[#94A3B8] dark:text-muted-foreground">{compareLabel}</span>
       )}
     </div>
   );

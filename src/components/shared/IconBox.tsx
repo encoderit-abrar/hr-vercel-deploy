@@ -10,7 +10,7 @@ type IconBoxProps = {
 };
 
 export default function IconBox({
-  bgColor = "bg-white",
+  bgColor = "bg-card",
   borderColor = null,
   action,
   size,

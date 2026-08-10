@@ -22,7 +22,7 @@ const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           type="search"
           placeholder={placeholder}
           className={cn(
-            "h-[42px] w-full rounded-[10px] border-border bg-white pr-3.5 pl-10 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
+            "h-[42px] w-full rounded-[10px] border-border bg-card pr-3.5 pl-10 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
             className,
           )}
           {...inputProps}

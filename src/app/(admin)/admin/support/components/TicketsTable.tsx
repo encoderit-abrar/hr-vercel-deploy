@@ -61,7 +61,7 @@ function buildColumns(
         <SortableHeader column={column}>Tickets ID</SortableHeader>
       ),
       cell: ({ getValue }) => (
-        <span className="font-medium text-[#4A4DFF]">{getValue<string>()}</span>
+        <span className="font-medium text-a-link">{getValue<string>()}</span>
       ),
     },
     {

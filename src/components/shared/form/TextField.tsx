@@ -67,7 +67,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             disabled={disabled}
             aria-invalid={Boolean(error)}
             className={cn(
-              "h-[42px] w-full rounded-[10px] border-border bg-white px-3.5 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
+              "h-[42px] w-full rounded-[10px] border-border bg-card px-3.5 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
               leadingIcon && "pl-10",
               trailing && "pr-11",
               error &&

@@ -22,7 +22,7 @@ export default function TicketConversationPane({
     <div className={cn("overflow-y-auto p-6 sm:p-7", className)}>
       <div className="flex flex-col gap-4">
         <div className="flex justify-center">
-          <span className="rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-[#5A6B80]">
+          <span className="rounded-full bg-card px-3 py-1 text-[11.5px] font-semibold text-[#5A6B80] dark:text-muted-foreground">
             {ticket.createdDate}
           </span>
         </div>

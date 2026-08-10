@@ -25,7 +25,7 @@ const STAT_CARDS = [
     value: "113",
     trend: "8.7%",
     icon: PlansSubscriptionsIcon,
-    bg: "bg-[#E7F4F4]",
+    bg: "bg-[#E7F4F4] dark:bg-[#12302f]",
     color: "text-secondary",
   },
   {
@@ -50,7 +50,7 @@ export default function SuperAdminDashboardPage() {
   return (
     <div className="flex flex-col gap-[15px] p-[15px]">
       <PageHeading title="Dashboard">
-        <div className="flex items-center gap-2 rounded-[10px] border border-[#E4E8ED] bg-[#F7F9FB] px-3 py-2">
+        <div className="flex items-center gap-2 rounded-[10px] border border-[#E4E8ED] dark:border-border bg-[#F7F9FB] dark:bg-muted px-3 py-2">
           <span className="size-2 shrink-0 rounded-full bg-success" />
           <span className="text-[12.5px] font-medium text-info">
             Live · updated 2 min ago

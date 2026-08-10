@@ -114,7 +114,7 @@ hr-care-platform/
 
 ## Working Guidelines
 
-1. **Any UI change must include responsiveness.** If a task adds or modifies UI, implement it responsively (down to a 360px viewport minimum) as part of that same change — don't treat responsiveness as a separate follow-up task unless the user explicitly says so.
+1. **Any UI change must include responsiveness and dark mode colors.** If a task adds or modifies UI, implement it responsively (down to a 360px viewport minimum) and with dark mode colors as part of that same change — don't treat responsiveness or dark mode colors as a separate follow-up tasks unless explicitly requested.
 2. **New UI should ship with basic animation.** When creating new UI (sections, components, menus, etc.), include tasteful, minimal motion by default — e.g. hover/transition states, enter/exit transitions for things like dropdowns or mobile menus. Keep it subtle; don't over-animate.
 3. **Stay in scope.** Do not change anything outside the context of the assigned task. If a fix requires touching a shared component, prefer the narrowest change that doesn't alter behavior for other callers (e.g. add a prop/variant rather than editing a shared default that other pages rely on).
 4. **Admin/tenant panel Figma files are desktop-only.** The Figma designs for the `(admin)` and `(tenant)` route groups only cover the desktop viewport — there is no mobile/tablet design to follow. The desktop (`lg:`) layout must match Figma exactly and must never be altered to accommodate smaller screens. Responsiveness below `lg:` (down to 360px, per guideline 1) should be designed reasonably by you — common patterns are a collapsible/drawer sidebar, stacked cards instead of tables, etc. — without changing what desktop looks like.

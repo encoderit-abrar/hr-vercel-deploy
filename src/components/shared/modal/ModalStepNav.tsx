@@ -58,8 +58,8 @@ export default function ModalStepNav({
             className={cn(
               "flex shrink-0 items-start gap-2.5 rounded-[10px] border border-transparent px-3 py-2.5 text-left transition-colors disabled:pointer-events-none disabled:opacity-50 lg:shrink",
               isActive
-                ? "border-border bg-white shadow-[0px_1px_3px_0px_rgba(16,42,67,0.08)]"
-                : "hover:bg-white/60",
+                ? "border-border bg-card shadow-[0px_1px_3px_0px_rgba(16,42,67,0.08)]"
+                : "hover:bg-white/60 dark:hover:bg-white/5",
             )}
           >
             <span

@@ -56,7 +56,7 @@ const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(
           rows={rows}
           aria-invalid={Boolean(error)}
           className={cn(
-            "min-h-[110px] resize-y rounded-[10px] border-border bg-white px-3.5 py-3 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
+            "min-h-[110px] resize-y rounded-[10px] border-border bg-card px-3.5 py-3 font-outfit text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/20",
             error &&
               "border-critical focus-visible:border-critical focus-visible:ring-critical/20",
             textareaClassName,

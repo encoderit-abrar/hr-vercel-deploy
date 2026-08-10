@@ -18,7 +18,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "overflow-hidden rounded-[13px] border border-border bg-white",
+        "overflow-hidden rounded-[13px] border border-border bg-card",
         className
       )}
       {...props}

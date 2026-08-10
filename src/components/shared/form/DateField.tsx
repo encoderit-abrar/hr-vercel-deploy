@@ -72,7 +72,7 @@ export default function DateField({
           disabled={disabled}
           aria-invalid={Boolean(error)}
           className={cn(
-            "flex h-[42px] w-full items-center justify-between rounded-[10px] border border-border bg-white px-3.5 font-outfit text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-[42px] w-full items-center justify-between rounded-[10px] border border-border bg-card px-3.5 font-outfit text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50",
             value ? "text-foreground" : "text-muted-foreground",
             error &&
               "border-critical focus-visible:border-critical focus-visible:ring-critical/20",

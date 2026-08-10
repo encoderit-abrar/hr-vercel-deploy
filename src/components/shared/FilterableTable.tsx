@@ -34,7 +34,7 @@ type HeaderVariant = "tinted" | "plain";
 
 const HEADER_ROW_STYLES: Record<HeaderVariant, string> = {
   tinted: "bg-table-header-bg border-table-header-border hover:bg-table-header-bg",
-  plain: "bg-white border-b-2 border-c-eee hover:bg-white",
+  plain: "bg-card border-b-2 border-c-eee hover:bg-card",
 };
 
 const HEADER_TEXT_STYLES: Record<HeaderVariant, string> = {
