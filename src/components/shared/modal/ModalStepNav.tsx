@@ -24,6 +24,13 @@ export interface ModalStepNavProps {
   /** Optional contextual tip card rendered beneath the step list */
   infoTip?: ReactNode;
   className?: string;
+  /**
+   * "circle" (default) wraps `step.icon` in a colored circular bubble and
+   * substitutes a checkmark once `completed`. "raw" renders `step.icon`
+   * as-is — use this when the icon already carries its own background,
+   * color, and completed-state checkmark badge.
+   */
+  iconVariant?: "circle" | "raw";
 }
 
 export default function ModalStepNav({
@@ -33,6 +40,7 @@ export default function ModalStepNav({
   density = "compact",
   infoTip,
   className,
+  iconVariant = "circle",
 }: ModalStepNavProps) {
   return (
     <div
@@ -62,22 +70,26 @@ export default function ModalStepNav({
                 : "hover:bg-white/60 dark:hover:bg-white/5",
             )}
           >
-            <span
-              className={cn(
-                "flex size-7 shrink-0 items-center justify-center rounded-full font-outfit text-[12.5px] font-semibold",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : step.completed
-                    ? "bg-secondary/15 text-secondary"
-                    : "bg-muted text-muted-foreground",
-              )}
-            >
-              {step.completed && !isActive ? (
-                <Check className="size-3.5" />
-              ) : (
-                step.icon
-              )}
-            </span>
+            {iconVariant === "raw" ? (
+              step.icon
+            ) : (
+              <span
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-full font-outfit text-[12.5px] font-semibold",
+                  isActive
+                    ? "bg-primary text-primary-foreground"
+                    : step.completed
+                      ? "bg-secondary/15 text-secondary"
+                      : "bg-muted text-muted-foreground",
+                )}
+              >
+                {step.completed && !isActive ? (
+                  <Check className="size-3.5" />
+                ) : (
+                  step.icon
+                )}
+              </span>
+            )}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
               <span
                 className={cn(

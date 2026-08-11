@@ -283,23 +283,53 @@ function formatDob(isoDate: string): string {
 
 export function clientFormValuesToDirectoryRow(
   values: ClientFormValues,
+  existing?: ClientDirectoryRow,
 ): ClientDirectoryRow {
-  const id = `cli-${Date.now()}`;
-  const clientCode = id.slice(-4).toUpperCase();
+  const id = existing?.id ?? `cli-${Date.now()}`;
+  const clientCode = existing?.clientCode ?? id.slice(-4).toUpperCase();
 
   return {
     id,
     clientCode,
     name: values.fullName,
     initials: getInitials(values.fullName),
-    avatarColor: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
+    avatarColor:
+      existing?.avatarColor ??
+      AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
     residence: values.currentResidence,
     careLevel: CARE_LEVEL_TO_TIER[values.careLevel] ?? "Level 1",
     dob: formatDob(values.dob),
     guardianName: values.guardianName || "—",
     guardianPhone: values.guardianPhone || "—",
     medsCount: values.currentMedications.length,
-    compliance: "Missing Docs",
+    compliance: existing?.compliance ?? "Missing Docs",
     status: (values.status as ClientDirectoryStatus) ?? "Pending",
+  };
+}
+
+const CARE_TIER_TO_LEVEL: Record<ClientCareLevel, string> = {
+  "Level 1": "Low",
+  "Level 2": "Medium",
+  "Level 3": "High",
+};
+
+function parseDobToIso(dob: string): string {
+  const [month, day, year] = dob.split("/");
+  if (!month || !day || !year) return "";
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
+export function clientDirectoryRowToFormValues(
+  row: ClientDirectoryRow,
+): ClientFormValues {
+  return {
+    ...createEmptyClientFormValues(),
+    fullName: row.name,
+    dob: parseDobToIso(row.dob),
+    careLevel: CARE_TIER_TO_LEVEL[row.careLevel] ?? "Low",
+    status: row.status === "On Leave" ? "Inactive" : row.status,
+    currentResidence: row.residence,
+    guardianName: row.guardianName === "—" ? "" : row.guardianName,
+    guardianPhone: row.guardianPhone === "—" ? "" : row.guardianPhone,
   };
 }

@@ -22,6 +22,12 @@ export const RESIDENCE_TYPE_OPTIONS = [
   "Group Home",
   "Senior Home",
   "Memory Care",
+  "Disability Support Services",
+  "Home Care Agencies",
+  "Assisted Living & Nursing Homes",
+  "Residential Treatment & Mental Health Facilities",
+  "Foster Care Agencies",
+  "Shelters & Transitional Housing",
 ] as const;
 export type ResidenceType = (typeof RESIDENCE_TYPE_OPTIONS)[number];
 

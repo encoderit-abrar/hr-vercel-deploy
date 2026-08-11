@@ -24,6 +24,7 @@ import {
   type ClientFormValues,
 } from "../../formSchema";
 import CompletionCard from "./CompletionCard";
+import StepIcon, { type StepIconName } from "./StepIcon";
 import BasicInfoStep from "./steps/BasicInfoStep";
 import CarePlanningStep from "./steps/CarePlanningStep";
 import FamilyGuardianStep from "./steps/FamilyGuardianStep";
@@ -47,37 +48,22 @@ const STEP_FIELDS: Record<StepId, (keyof ClientFormValues)[]> = {
   care: [],
 };
 
-const STEPS: Omit<ModalStep, "completed">[] = [
-  {
-    id: "basic",
-    label: "Basic Information",
-    description: "Personal details",
-    icon: "1",
-  },
+const STEPS: { id: StepId; label: string; description: string; icon: StepIconName }[] = [
+  { id: "basic", label: "Basic Information", description: "Personal details", icon: "basic" },
   {
     id: "residence",
     label: "Residence Assignment",
     description: "Assignment details",
-    icon: "2",
+    icon: "residence",
   },
-  {
-    id: "family",
-    label: "Family / Guardian",
-    description: "Family / contact",
-    icon: "3",
-  },
+  { id: "family", label: "Family / Guardian", description: "Family / contact", icon: "family" },
   {
     id: "medical",
     label: "Medical Information",
     description: "Health information",
-    icon: "4",
+    icon: "medical",
   },
-  {
-    id: "care",
-    label: "Care Planning",
-    description: "Goals & progress",
-    icon: "5",
-  },
+  { id: "care", label: "Care Planning", description: "Goals & progress", icon: "care" },
 ];
 
 export default function ClientFormModal({
@@ -95,6 +81,7 @@ export default function ClientFormModal({
     getValues,
     reset,
     trigger,
+    watch,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<ClientFormValues>({
     resolver: zodResolver(clientFormSchema),
@@ -109,13 +96,29 @@ export default function ClientFormModal({
     }
   }
 
+  const values = watch();
   const activeIndex = STEP_ORDER.indexOf(activeStep);
   const isLastStep = activeStep === "care";
 
-  const steps: ModalStep[] = STEPS.map((step, index) => ({
-    ...step,
-    completed: index < activeIndex,
-  }));
+  const isStepComplete = (stepId: StepId) => {
+    const fields = STEP_FIELDS[stepId];
+    return fields.length > 0 && fields.every((field) => Boolean(values[field]));
+  };
+  const completedCount = STEP_ORDER.filter(isStepComplete).length;
+
+  const steps: ModalStep[] = STEPS.map((step, index) => {
+    const completed = isStepComplete(step.id);
+    return {
+      ...step,
+      completed,
+      icon: (
+        <StepIcon
+          name={step.icon}
+          tone={index === activeIndex ? "active" : completed ? "completed" : "default"}
+        />
+      ),
+    };
+  });
 
   const submitClient = (values: ClientFormValues) => {
     onCreateClient(values);
@@ -157,7 +160,7 @@ export default function ClientFormModal({
           title="Add New Client"
           description="Create a secure client profile, assign residence details, and capture family, medical, and care planning information."
           statusBar={
-            <div className="flex items-start gap-2 rounded-[10px] bg-muted/50 px-3.5 py-2.5">
+            <div className="flex items-start gap-2  bg-muted/50 px-3.5 py-[11px] border-b border-[#E4E8ED]">
               <Info
                 size={14}
                 className="mt-0.5 shrink-0 text-muted-foreground"
@@ -178,9 +181,10 @@ export default function ClientFormModal({
               value={activeStep}
               onValueChange={goToStep}
               density="rich"
+              iconVariant="raw"
             />
             <CompletionCard
-              stepNumber={activeIndex + 1}
+              stepNumber={completedCount}
               totalSteps={STEP_ORDER.length}
             />
           </ModalBodyNav>

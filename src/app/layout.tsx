@@ -31,7 +31,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${manrope.variable} h-full antialiased`}
     >
       <body
-        data-new-gr-c-s-check-loaded="14.1318.0"
+        data-new-gr-c-s-check-loaded="14.1319.0"
         data-gr-ext-installed=""
         cz-shortcut-listen="true"
         className="min-h-full flex flex-col"
