@@ -157,6 +157,29 @@ function formatScheduleTime(values: RecordAdministrationFormValues): string {
   return values.recordType === "PRN" ? "—" : values.scheduledTime || "—";
 }
 
+/** Reverse of statusFromAdministrationStatus, for entries with no form
+ * snapshot (e.g. seed/table data never created through this modal). "Due"
+ * and "Overdue" mean the dose hasn't been given yet, so they map to "" —
+ * the form's own not-yet-administered state — rather than a bogus status. */
+function administrationStatusFromMedicationStatus(status: MedicationStatus): string {
+  switch (status) {
+    case "Administered":
+      return "Administered";
+    case "Refused":
+      return "Refused";
+    case "Held":
+      return "Held";
+    case "Missed":
+      return "Missed";
+    case "Skipped":
+      return "Not Available";
+    case "Due":
+    case "Overdue":
+    default:
+      return "";
+  }
+}
+
 export function recordAdministrationFormValuesToMedicationEntry(
   values: RecordAdministrationFormValues,
   existing?: MedicationEntry,
@@ -194,5 +217,6 @@ export function medicationEntryToFormValues(entry: MedicationEntry): RecordAdmin
     medication: entry.medication,
     dosage: entry.dosage,
     scheduledTime: entry.recordType === "PRN" ? "" : entry.scheduleTime,
+    administrationStatus: administrationStatusFromMedicationStatus(entry.status),
   };
 }

@@ -18,6 +18,8 @@ export interface ModalHeaderProps {
   description?: ReactNode;
   /** Renders below the title row, e.g. <ModalStatusBar ... /> */
   statusBar?: ReactNode;
+  /** Renders in the icon row, just before the close button — e.g. a status badge */
+  topRight?: ReactNode;
   showCloseButton?: boolean;
   className?: string;
 }
@@ -29,6 +31,7 @@ export default function ModalHeader({
   badge,
   description,
   statusBar,
+  topRight,
   showCloseButton = true,
   className,
 }: ModalHeaderProps) {
@@ -64,6 +67,7 @@ export default function ModalHeader({
               </DialogDescription>
             )}
           </div>
+          {topRight}
           {showCloseButton && (
             <DialogClose
               render={

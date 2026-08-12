@@ -29,27 +29,39 @@ export interface StepProps {
   setValue: UseFormSetValue<RecordAdministrationFormValues>;
 }
 
-const RESIDENCE_SELECT_OPTIONS = RESIDENCE_OPTIONS.filter((option) => option.value !== "all");
+const RESIDENCE_SELECT_OPTIONS = RESIDENCE_OPTIONS.filter(
+  (option) => option.value !== "all",
+);
 
 const RECORD_TYPE_OPTIONS = [
   { value: "MAR", label: "Scheduled (MAR)" },
   { value: "PRN", label: "As-Needed (PRN)" },
 ];
 
-export default function MedicationInformationStep({ control, register, errors, setValue }: StepProps) {
+export default function MedicationInformationStep({
+  control,
+  register,
+  errors,
+  setValue,
+}: StepProps) {
   const [search, setSearch] = useState("");
   const recordType = useWatch({ control, name: "recordType" });
   const residentName = useWatch({ control, name: "residentName" });
   const residentRoom = useWatch({ control, name: "residentRoom" });
   const residentInitials = useWatch({ control, name: "residentInitials" });
-  const residentAvatarColor = useWatch({ control, name: "residentAvatarColor" });
+  const residentAvatarColor = useWatch({
+    control,
+    name: "residentAvatarColor",
+  });
   const residence = useWatch({ control, name: "residence" });
 
   const isPrn = recordType === "PRN";
 
   const results = search.trim()
     ? RESIDENT_DIRECTORY.filter((resident) =>
-        `${resident.name} ${resident.residence}`.toLowerCase().includes(search.trim().toLowerCase()),
+        `${resident.name} ${resident.residence}`
+          .toLowerCase()
+          .includes(search.trim().toLowerCase()),
       ).slice(0, 5)
     : [];
 
@@ -204,7 +216,7 @@ export default function MedicationInformationStep({ control, register, errors, s
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-1">
         <Controller
           name="medicationType"
           control={control}
@@ -236,7 +248,9 @@ export default function MedicationInformationStep({ control, register, errors, s
           label="Scheduled Time"
           type="time"
           required={!isPrn}
-          helperText={isPrn ? "Optional for as-needed (PRN) records." : undefined}
+          helperText={
+            isPrn ? "Optional for as-needed (PRN) records." : undefined
+          }
           error={errors.scheduledTime?.message}
           {...register("scheduledTime")}
         />
@@ -244,7 +258,9 @@ export default function MedicationInformationStep({ control, register, errors, s
           label="Administration Date"
           type="date"
           required={!isPrn}
-          helperText={isPrn ? "Optional for as-needed (PRN) records." : undefined}
+          helperText={
+            isPrn ? "Optional for as-needed (PRN) records." : undefined
+          }
           error={errors.administrationDate?.message}
           {...register("administrationDate")}
         />
