@@ -4,6 +4,7 @@ import { AlertTriangle, BookOpen, CalendarCheck, Package, Settings, type LucideI
 import { Line, LineChart, ResponsiveContainer, YAxis } from "recharts";
 
 import Card from "@/components/shared/Card";
+import { hexToRgba } from "@/lib/utils";
 import type { MiniAnalyticsCardData } from "../data";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -30,7 +31,7 @@ export default function MiniAnalyticsCard({ data }: { data: MiniAnalyticsCardDat
         </div>
         <span
           className="flex size-8 shrink-0 items-center justify-center rounded-[10px]"
-          style={{ backgroundColor: `${data.accentColor}1A`, color: data.accentColor }}
+          style={{ backgroundColor: hexToRgba(data.accentColor, 0.1), color: data.accentColor }}
         >
           <Icon size={15} />
         </span>

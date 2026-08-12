@@ -14,7 +14,7 @@ export default function ModalFooter({ left, right, className }: ModalFooterProps
   return (
     <div
       className={cn(
-        "flex shrink-0 flex-col items-stretch gap-3 border-t border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4",
+        "flex shrink-0 flex-col items-stretch gap-3 border-t border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:px-6 sm:py-4",
         className,
       )}
     >
@@ -23,7 +23,7 @@ export default function ModalFooter({ left, right, className }: ModalFooterProps
           {left}
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-2.5">
+      <div className="flex flex-wrap items-center justify-end gap-2 sm:ml-auto sm:gap-2.5">
         {right}
       </div>
     </div>

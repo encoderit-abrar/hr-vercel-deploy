@@ -8,6 +8,7 @@ import IconBox from "@/components/shared/IconBox";
 import FilterableTable from "@/components/shared/FilterableTable";
 import Tags from "@/components/shared/Tags";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { hexToRgba } from "@/lib/utils";
 import type { ReportFormat, ReportLibraryEntry } from "../data";
 
 const FORMAT_VARIANT: Record<ReportFormat, "danger" | "success" | "info"> = {
@@ -44,7 +45,7 @@ function buildColumns(
       cell: ({ row }) => (
         <span
           className="rounded-[6px] px-2.5 py-1 font-outfit text-[11.5px] font-semibold"
-          style={{ backgroundColor: `${row.original.categoryColor}1F`, color: row.original.categoryColor }}
+          style={{ backgroundColor: hexToRgba(row.original.categoryColor, 0.12), color: row.original.categoryColor }}
         >
           {row.original.category}
         </span>

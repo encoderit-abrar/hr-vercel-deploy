@@ -5,6 +5,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 
 import Card from "@/components/shared/Card";
 import { useTheme } from "@/components/shared/ThemeProvider";
+import { hexToRgba } from "@/lib/utils";
 import { MEDICATION_COMPLIANCE_MINI as data } from "../data";
 
 const ACCENT = "#3FA66D";
@@ -28,7 +29,7 @@ export default function MedicationComplianceMiniCard() {
         </div>
         <span
           className="flex size-8 shrink-0 items-center justify-center rounded-[10px]"
-          style={{ backgroundColor: `${ACCENT}1A`, color: ACCENT }}
+          style={{ backgroundColor: hexToRgba(ACCENT, 0.1), color: ACCENT }}
         >
           <Pill size={15} />
         </span>
