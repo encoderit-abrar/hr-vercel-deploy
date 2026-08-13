@@ -71,6 +71,7 @@ export default function SelectField({
       labelClassName={labelClassName}
     >
       <Select
+        items={options}
         value={value}
         defaultValue={defaultValue}
         onValueChange={(nextValue) => onValueChange?.(nextValue ?? "")}

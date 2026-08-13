@@ -5,6 +5,7 @@ import CalendarIcon from "@/components/icons/CalendarIcon";
 import ClientsIcon from "@/components/icons/ClientsIcon";
 import ComplianceSecurityIcon from "@/components/icons/ComplianceSecurityIcon";
 import CustomerManagementIcon from "@/components/icons/CustomerManagementIcon";
+import DailyActivityIcon from "@/components/icons/DailyActivityIcon";
 import DailyLogsIcon from "@/components/icons/DailyLogsIcon";
 import DashboardIcon from "@/components/icons/DashboardIcon";
 import DocumentsManagementIcon from "@/components/icons/DocumentsManagementIcon";
@@ -16,6 +17,7 @@ import ResidencesIcon from "@/components/icons/ResidencesIcon";
 import StaffIcon from "@/components/icons/StaffIcon";
 import SupportTicketsIcon from "@/components/icons/SupportTicketsIcon";
 import SystemSettingsIcon from "@/components/icons/SystemSettingsIcon";
+import TaskManagementIcon from "@/components/icons/TaskManagementIcon";
 import TrainingIcon from "@/components/icons/TrainingIcon";
 import type { SidebarNavItem } from "@/components/shared/Sidebar";
 
@@ -64,6 +66,16 @@ export const tenantNavItems: SidebarNavItem[] = [
     label: "Compliance & Audit",
     href: "/dashboard/compliance",
     icon: ComplianceSecurityIcon,
+  },
+  {
+    label: "Task Management",
+    href: "/dashboard/tasks",
+    icon: TaskManagementIcon,
+  },
+  {
+    label: "Daily Activity",
+    href: "/dashboard/daily-activity",
+    icon: DailyActivityIcon,
   },
   {
     label: "Finance & Payroll",

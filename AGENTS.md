@@ -79,7 +79,10 @@ hr-care-platform/
 │   │           ├── medication/page.tsx    # /dashboard/medication
 │   │           ├── communication/page.tsx # /dashboard/communication
 │   │           ├── compliance/page.tsx    # /dashboard/compliance
+│   │           ├── tasks/page.tsx         # /dashboard/tasks
+│   │           ├── daily-activity/page.tsx # /dashboard/daily-activity
 │   │           ├── training/page.tsx      # /dashboard/training
+│   │           ├── training/[trainingId]/page.tsx # /dashboard/training/:id (Overview/Content/Quiz/Assignments/Completions/Certificates/History tabs)
 │   │           ├── inventory/page.tsx     # /dashboard/inventory
 │   │           ├── users/page.tsx         # /dashboard/users
 │   │           ├── reports/page.tsx       # /dashboard/reports

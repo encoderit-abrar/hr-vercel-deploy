@@ -87,14 +87,10 @@ export default function ClientPickerField({
       helperText={helperText ?? "Type to search clients or family contacts"}
     >
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger render={<div className="w-full" />}>
+        <PopoverTrigger nativeButton={false} render={<div className="w-full" />}>
           <SearchField
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setOpen(true);
-            }}
-            onFocus={() => setOpen(true)}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="Search clients or family contacts..."
             containerClassName={cn(error && "[&_input]:border-critical")}
           />
