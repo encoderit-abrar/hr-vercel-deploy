@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
-type NotificationItem = {
+export type NotificationItem = {
   id: string;
   initials: string;
   title: string;
@@ -12,49 +12,16 @@ type NotificationItem = {
   unread: boolean;
 };
 
-const INITIAL_NOTIFICATIONS: NotificationItem[] = [
-  {
-    id: "1",
-    initials: "AC",
-    title: "New reply on ticket (TKT-2026-22869)",
-    description: "Support agent responded to the customer's message.",
-    time: "3 months ago",
-    unread: true,
-  },
-  {
-    id: "2",
-    initials: "TS",
-    title: "New tenant signed up (Titan Solutions)",
-    description: "A new customer workspace was provisioned.",
-    time: "5 months ago",
-    unread: true,
-  },
-  {
-    id: "3",
-    initials: "BI",
-    title: "Invoice #INV-3021 payment failed",
-    description: "Billing retry is scheduled for tomorrow.",
-    time: "6 months ago",
-    unread: false,
-  },
-  {
-    id: "4",
-    initials: "SY",
-    title: "Scheduled maintenance completed",
-    description: "All systems are back to normal operation.",
-    time: "8 months ago",
-    unread: false,
-  },
-];
-
 type NotificationsPopoverProps = {
+  notifications: NotificationItem[];
   className?: string;
 };
 
 export default function NotificationsPopover({
+  notifications: initialNotifications,
   className,
 }: NotificationsPopoverProps) {
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState(initialNotifications);
   const [tab, setTab] = useState<"all" | "unread">("all");
 
   const visible =

@@ -3,6 +3,7 @@ import AppointmentsIcon from "@/components/icons/AppointmentsIcon";
 import AttendanceIcon from "@/components/icons/AttendanceIcon";
 import CalendarIcon from "@/components/icons/CalendarIcon";
 import ClientsIcon from "@/components/icons/ClientsIcon";
+import CommunicationIcon from "@/components/icons/CommunicationIcon";
 import ComplianceSecurityIcon from "@/components/icons/ComplianceSecurityIcon";
 import CustomerManagementIcon from "@/components/icons/CustomerManagementIcon";
 import DailyActivityIcon from "@/components/icons/DailyActivityIcon";
@@ -97,6 +98,11 @@ export const tenantNavItems: SidebarNavItem[] = [
     label: "Support & Tickets",
     href: "/dashboard/support",
     icon: SupportTicketsIcon,
+  },
+  {
+    label: "Communication",
+    href: "/dashboard/communication",
+    icon: CommunicationIcon,
   },
   {
     label: "Settings",

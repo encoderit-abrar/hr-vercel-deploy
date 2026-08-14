@@ -67,9 +67,6 @@ export default function MessageThreadPanel({ conversation, onSendMessage, onTogg
       </div>
 
       <div className="flex flex-col gap-1.5 border-t border-c-eee p-3">
-        <p className="text-center font-outfit text-[10.5px] text-muted-foreground">
-          Visible to all participants · Activity is recorded in Communication Logs
-        </p>
         <div className="flex items-center gap-2">
           <input
             type="text"

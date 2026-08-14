@@ -20,7 +20,7 @@ export default function PageHeading({
   title,
   subtitle,
   children,
-  wrap = false,
+  wrap = true,
 }: PageHeadingProps) {
   return (
     <div

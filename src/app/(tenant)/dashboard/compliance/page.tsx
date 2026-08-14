@@ -1,6 +1,14 @@
 "use client";
 
-import { CalendarRange, FileStack, Pill, Plus, ScrollText, ShieldAlert, Users } from "lucide-react";
+import {
+  CalendarRange,
+  FileStack,
+  Pill,
+  Plus,
+  ScrollText,
+  ShieldAlert,
+  Users,
+} from "lucide-react";
 import { useState } from "react";
 
 import ExportIcon from "@/components/icons/ExportIcon";
@@ -56,31 +64,54 @@ interface FormModalState {
 
 export default function CompliancePage() {
   const [issues, setIssues] = useState<ComplianceIssue[]>(COMPLIANCE_ISSUES);
-  const [correctiveActions, setCorrectiveActions] = useState<CorrectiveAction[]>(CORRECTIVE_ACTIONS);
-  const [viewingIssue, setViewingIssue] = useState<ComplianceIssue | null>(null);
+  const [correctiveActions, setCorrectiveActions] =
+    useState<CorrectiveAction[]>(CORRECTIVE_ACTIONS);
+  const [viewingIssue, setViewingIssue] = useState<ComplianceIssue | null>(
+    null,
+  );
   const [formModal, setFormModal] = useState<FormModalState | null>(null);
 
   const openCreate = () => {
-    setFormModal({ mode: "create", defaultValues: createEmptyComplianceFindingFormValues() });
+    setFormModal({
+      mode: "create",
+      defaultValues: createEmptyComplianceFindingFormValues(),
+    });
   };
 
   const openEdit = (issue: ComplianceIssue) => {
-    setFormModal({ mode: "edit", defaultValues: complianceIssueToFormValues(issue), editingIssue: issue });
+    setFormModal({
+      mode: "edit",
+      defaultValues: complianceIssueToFormValues(issue),
+      editingIssue: issue,
+    });
   };
 
-  const handleSave = (values: ComplianceFindingFormValues, existing?: ComplianceIssue) => {
+  const handleSave = (
+    values: ComplianceFindingFormValues,
+    existing?: ComplianceIssue,
+  ) => {
     const updated = formValuesToComplianceIssue(values, existing);
-    setIssues((prev) => (existing ? prev.map((entry) => (entry.id === existing.id ? updated : entry)) : [updated, ...prev]));
+    setIssues((prev) =>
+      existing
+        ? prev.map((entry) => (entry.id === existing.id ? updated : entry))
+        : [updated, ...prev],
+    );
   };
 
-  const pushCorrectiveTask = (values: ComplianceFindingFormValues, existing?: ComplianceIssue) => {
+  const pushCorrectiveTask = (
+    values: ComplianceFindingFormValues,
+    existing?: ComplianceIssue,
+  ) => {
     setCorrectiveActions((prev) => [
       {
         id: `ca-${Date.now()}`,
-        action: values.correctiveActionDescription || "Untitled corrective action",
+        action:
+          values.correctiveActionDescription || "Untitled corrective action",
         relatedIssue: values.description || existing?.issue || "",
         owner: values.assignedToName || "Unassigned",
-        dueDate: values.correctiveActionDueDate ? `Due ${values.correctiveActionDueDate}` : "No due date",
+        dueDate: values.correctiveActionDueDate
+          ? `Due ${values.correctiveActionDueDate}`
+          : "No due date",
         progressPercent: 0,
         status: "Open",
       },
@@ -90,8 +121,12 @@ export default function CompliancePage() {
 
   return (
     <div className="flex flex-col gap-[15px] p-[15px]">
-      <PageHeading title="Compliance & Audit">
-        <Button variant="admin-outline" className="text-muted-foreground" disabled>
+      <PageHeading title="Compliance & Audit" wrap>
+        <Button
+          variant="admin-outline"
+          className="text-muted-foreground"
+          disabled
+        >
           <CalendarRange size={16} />
           {REPORTING_PERIOD}
         </Button>
@@ -164,14 +199,22 @@ export default function CompliancePage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 items-stretch gap-[15px] lg:grid-cols-[1.62fr_1fr]">
+      <div className="grid grid-cols-1 items-stretch gap-[15px] lg:grid-cols-[1.75fr_1fr]">
         <ComplianceIssuesTable data={issues} onView={setViewingIssue} />
-        <CorrectiveActionsPanel actions={correctiveActions} totalCount={CORRECTIVE_ACTIONS_TOTAL} onViewAll={() => {}} />
+        <CorrectiveActionsPanel
+          actions={correctiveActions}
+          totalCount={CORRECTIVE_ACTIONS_TOTAL}
+          onViewAll={() => {}}
+        />
       </div>
 
       <div className="flex flex-col items-stretch gap-[15px] lg:flex-row">
         <UpcomingAuditsCard audits={UPCOMING_AUDITS} onViewAll={() => {}} />
-        <ReportsExportsCard reports={COMPLIANCE_REPORTS} onViewAll={() => {}} onDownload={() => {}} />
+        <ReportsExportsCard
+          reports={COMPLIANCE_REPORTS}
+          onViewAll={() => {}}
+          onDownload={() => {}}
+        />
         <AuditLogCard entries={AUDIT_LOG} />
       </div>
 
@@ -184,7 +227,9 @@ export default function CompliancePage() {
           setViewingIssue(null);
           openEdit(issue);
         }}
-        onCreateTask={(issue) => pushCorrectiveTask(complianceIssueToFormValues(issue), issue)}
+        onCreateTask={(issue) =>
+          pushCorrectiveTask(complianceIssueToFormValues(issue), issue)
+        }
       />
 
       <ComplianceFindingFormModal
@@ -193,7 +238,9 @@ export default function CompliancePage() {
           if (!open) setFormModal(null);
         }}
         mode={formModal?.mode ?? "create"}
-        defaultValues={formModal?.defaultValues ?? createEmptyComplianceFindingFormValues()}
+        defaultValues={
+          formModal?.defaultValues ?? createEmptyComplianceFindingFormValues()
+        }
         editingIssue={formModal?.editingIssue}
         onSave={handleSave}
         onCreateCorrectiveTask={pushCorrectiveTask}

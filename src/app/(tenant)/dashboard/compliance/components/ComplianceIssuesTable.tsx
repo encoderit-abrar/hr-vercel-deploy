@@ -165,6 +165,7 @@ export default function ComplianceIssuesTable({ data, loading = false, onView }:
   return (
     <FilterableTable
       title="Compliance Issues Queue"
+      className="min-w-0"
       columns={columns}
       data={filteredData}
       loading={loading}
