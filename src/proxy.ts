@@ -36,6 +36,18 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  /**
+   * Vercel preview/demo deployments live on a single `*.vercel.app` host with
+   * no wildcard subdomains of their own, so realm routing has nothing to key
+   * off — every request would otherwise land on the tenant dashboard. Bypass
+   * it here too, same as localhost, so a design review can reach /, /admin
+   * and /dashboard directly by path. This stops applying automatically once
+   * a real custom domain is attached to the project.
+   */
+  if (isVercelPreviewHost(host)) {
+    return NextResponse.next();
+  }
+
   const subdomain = host.split(".")[0];
 
   // Platform admin host.
@@ -69,6 +81,10 @@ export function proxy(request: NextRequest) {
 
 function isLocalHost(host: string): boolean {
   return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+}
+
+function isVercelPreviewHost(host: string): boolean {
+  return host.endsWith(".vercel.app");
 }
 
 function isUnder(pathname: string, root: string): boolean {
